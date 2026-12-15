@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGEIN SEOUL | Korean Retouch, Muse &amp; Gown Art Studio</title>
+
+    <!-- Geometric Wide-Tracked Display & Thai Sans Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        /* Theme palette tokens: Muted Slate Sky Blue & Cloud White */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', '"Noto Sans Thai"', 'sans-serif'],
+                        display: ['"Montserrat"', '"Noto Sans Thai"', 'sans-serif'],
+                        thai: ['"Noto Sans Thai"', '"Montserrat"', 'sans-serif']
+                    },
+                    colors: {
+                        seoul: {
+                            50: '#F9FBFD',
+                            100: '#EFF5F9',
+                            200: '#DCE9F2',
+                            300: '#C3D8E6',
+                            400: '#97BBD2',
+                            500: '#648EA3',
+                            600: '#4B748A',
+                            700: '#3B5D70',
+                            800: '#2A4352',
+                            900: '#1E2D36'
+                        },
+                        atelier: {
+                            cream: '#EFECE6',
+                            warm: '#D7D2C8',
+                            cloud: '#F9FBFD',
+                            mist: '#E6EFF5'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --seoul-sky: #648EA3;
+            --seoul-deep: #4B748A;
+            --seoul-ink: #1E2D36;
+            --seoul-cloud: #F9FBFD;
+        }
+
+        body {
+            background-color: #F9FBFD;
+            color: #1E2D36;
+            font-family: "Montserrat", "Noto Sans Thai", sans-serif;
+            overflow-x: clip;
+        }
+
+        .seoul-display {
+            font-family: "Montserrat", "Noto Sans Thai", sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-weight: 600;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Editorial Marquee */
+        @keyframes seoulMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: seoulMarquee 28s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Upward-Floating Starfield Rising All The Way To Top */
+        #floating-starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 45;
+            overflow: hidden;
+        }
+        .rising-star {
+            position: absolute;
+            bottom: -24px;
+            color: #FFFFFF;
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 0.95),
+                0 0 18px rgba(100, 142, 163, 0.75);
+            animation-name: riseStarToTop;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            will-change: transform, opacity;
+        }
+        @keyframes riseStarToTop {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.95;
+            }
+            88% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate3d(var(--star-drift, 14px), calc(-100vh - 80px), 0) rotate(180deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Ambient Cursor Aura on Desktop */
+        #cursor-aura {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 5;
+            background: radial-gradient(circle, rgba(100, 142, 163, 0.14) 0%, rgba(239, 245, 249, 0.04) 55%, transparent 75%);
+            transform: translate(-50%, -50%);
+            transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+        }
+        @media (max-width: 768px) {
+            #cursor-aura {
+                display: none;
+            }
+        }
+
+        /* Before / After Slider */
+        .ba-container {
+            position: relative;
+            user-select: none;
+            touch-action: none;
+            overflow: hidden;
+        }
+        .ba-after-layer {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .ba-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #FFFFFF;
+            box-shadow: 0 0 14px rgba(30, 45, 54, 0.35);
+            z-index: 20;
+            pointer-events: none;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background: #FFFFFF;
+            color: #4B748A;
+            border: 2px solid #648EA3;
+            box-shadow: 0 8px 24px rgba(30, 45, 54, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        /* Korean Tone Filter Presets */
+        .tone-seoul-clean {
+            filter: brightness(1.05) contrast(1.03) saturate(1.08) hue-rotate(-3deg);
+        }
+        .tone-peach-glow {
+            filter: brightness(1.06) contrast(1.01) saturate(1.15) sepia(0.08);
+        }
+        .tone-creamy-milky {
+            filter: brightness(1.09) contrast(0.95) saturate(0.92);
+        }
+        .tone-idol-spotlight {
+            filter: brightness(1.07) contrast(1.08) saturate(1.12);
+        }
+
+        /* 3D Holographic VIP Pass */
+        .holo-perspective {
+            perspective: 1100px;
+        }
+        .holo-card {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .holo-sheen {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                125deg,
+                rgba(255, 255, 255, 0) 20%,
+                rgba(220, 233, 242, 0.45) 45%,
+                rgba(239, 236, 230, 0.5) 55%,
+                rgba(255, 255, 255, 0) 80%
+            );
+            opacity: 0.75;
+            mix-blend-mode: screen;
+        }
+
+        /* Story Ring */
+        .story-ring {
+            background: linear-gradient(135deg, #648EA3, #97BBD2, #EFECE6, #4B748A);
+            padding: 2.5px;
+        }
+
+        /* Toast Notification */
+        #toast-box {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-seoul-50 text-seoul-900 antialiased selection:bg-seoul-200 selection:text-seoul-900">
+    <!-- Upward-Floating Starfield Layer Rising To Top -->
+    <div id="floating-starfield" aria-hidden="true"></div>
+
+    <!-- Ambient Cursor Glow -->
+    <div id="cursor-aura" aria-hidden="true"></div>
+
+    <!-- Top Korean Editorial Marquee -->
+    <div class="relative z-30 bg-seoul-600 text-white text-[11px] sm:text-xs py-2 overflow-hidden border-b border-seoul-700/30">
+        <div class="marquee-track whitespace-nowrap tracking-[0.14em] uppercase">
+            <span class="mx-5">RAGEIN SEOUL · 레이지인 서울</span>
+            <span class="mx-5">5 SLOTS PER BATCH · จำกัดรอบละ 5 คิว</span>
+            <span class="mx-5">RETOUCH 100–390 ฿ · FACE 100–200 ฿ · MAKEUP 25–30 ฿ · GOWN ART 300 ฿</span>
+            <span class="mx-5">IG STORE @ragein_seoul.official · OWNER @ragein_nn</span>
+            <span class="mx-5">RAGEIN SEOUL · 레이지인 서울</span>
+            <span class="mx-5">5 SLOTS PER BATCH · จำกัดรอบละ 5 คิว</span>
+            <span class="mx-5">RETOUCH 100–390 ฿ · FACE 100–200 ฿ · MAKEUP 25–30 ฿ · GOWN ART 300 ฿</span>
+            <span class="mx-5">IG STORE @ragein_seoul.official · OWNER @ragein_nn</span>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-seoul-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
+            <!-- Brand Identity + Embossed Geometric 'R' Logo -->
+            <a href="#top" class="flex items-center gap-3 min-w-0">
+                <img
+                    data-brand-logo
+                    src="โลโก้1.jpg"
+                    onerror="this.onerror=null; this.src='https://placehold.co/80x80/DCE8F0/4B748A?text=R';"
+                    alt="RAGEIN SEOUL Logo"
+                    class="w-10 h-10 rounded-xl object-cover border border-seoul-300 shadow-xs shrink-0"
+                >
+                <div class="min-w-0">
+                    <div class="pageant-display text-sm sm:text-base text-seoul-900 truncate">RAGEIN SEOUL</div>
+                    <div class="text-[10px] text-seoul-600 tracking-[0.14em] uppercase truncate">KOREAN ATELIER · SEOUL</div>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-5 text-xs font-medium tracking-[0.12em] uppercase text-seoul-700">
+                <a href="#queue-section" class="hover:text-seoul-900 transition">คิว 5 / QUEUE</a>
+                <a href="#services-section" class="hover:text-seoul-900 transition">ราคา / RATES</a>
+                <a href="#before-after-section" class="hover:text-seoul-900 transition">ก่อน-หลัง / B&amp;A</a>
+                <a href="#gallery-section" class="hover:text-seoul-900 transition">คอลเลกชัน &amp; นางแบบ</a>
+                <a href="#booking-section" class="hover:text-seoul-900 transition">จองคิว / BOOK</a>
+            </nav>
+
+            <!-- Right Controls: Stars Toggle, IG Link & Admin Lock -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button
+                    type="button"
+                    id="stars-toggle-btn"
+                    onclick="toggleFloatingStars()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-seoul-100 hover:bg-seoul-200 text-seoul-800 border border-seoul-200 text-[11px] font-semibold tracking-[0.1em] uppercase transition cursor-pointer"
+                >
+                    <i class="fa-solid fa-star text-seoul-600"></i>
+                    <span id="stars-toggle-label">STARS ON</span>
+                </button>
+
+                <a
+                    href="https://instagram.com/ragein_seoul.official"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-seoul-100 hover:bg-seoul-200 text-seoul-700 text-xs font-medium transition"
+                >
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>@ragein_seoul.official</span>
+                </a>
+
+                <button
+                    type="button"
+                    onclick="openAdminModal()"
+                    id="admin-lock-btn"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold tracking-[0.12em] uppercase shadow-xs transition cursor-pointer"
+                >
+                    <i id="admin-lock-icon" class="fa-solid fa-lock"></i>
+                    <span id="admin-lock-label">OWNER</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-28 space-y-12">
+
+        <!-- Hero Brand Showcase & Top Highlight Slider -->
+        <section class="bg-white rounded-3xl border border-seoul-200/90 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-gradient-to-br from-seoul-50 via-white to-seoul-100/70">
+                <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-seoul-200 text-seoul-700 text-[11px] font-semibold tracking-[0.14em] uppercase shadow-2xs">
+                            <img
+                                data-brand-logo
+                                src="โลโก้1.jpg"
+                                onerror="this.onerror=null; this.src='https://placehold.co/48x48/DCE9F2/4B748A?text=R';"
+                                alt="Brand Emblem"
+                                class="w-5 h-5 rounded-full object-cover"
+                            >
+                            <span>RAGE-IN SEOUL · จำกัดรอบละ 5 คิว</span>
+                        </div>
+                    </div>
+
+                    <h1 class="pageant-display text-2xl sm:text-4xl text-seoul-900 leading-tight">
+                        RAGEIN SEOUL
+                        <span class="block text-sm sm:text-lg text-seoul-600 mt-1.5 tracking-[0.16em]">
+                            KOREAN RETOUCH · MUSE · GOWN ART
+                        </span>
+                    </h1>
+
+                    <p id="hero-slide-caption" class="text-xs sm:text-sm text-seoul-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        งานรีทัชผิวใสสไตล์เกาหลี วาดชุดราตรี และภาพนางแบบโทนฟ้าตุ่น-ขาวละมุน จำกัดรอบละ 5 คิว ครบแล้วเปิดรับอีก 5 คิวใหม่ทันที
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                        <a href="#booking-section" class="px-5 py-2.5 rounded-full bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold tracking-[0.14em] uppercase transition shadow-xs">
+                            BOOK QUEUE · จองคิว
+                        </a>
+                        <a href="#services-section" class="px-5 py-2.5 rounded-full bg-white hover:bg-seoul-100 text-seoul-800 border border-seoul-300 text-xs font-semibold tracking-[0.14em] uppercase transition">
+                            SERVICE RATES · เรทราคา
+                        </a>
+                        <a href="https://instagram.com/ragein_nn" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-lighthouse-cream hover:bg-lighthouse-warm/60 text-seoul-800 text-xs font-medium tracking-[0.1em] transition">
+                            <i class="fa-brands fa-instagram mr-1"></i>@ragein_nn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Top Slide Banner -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-seoul-200 bg-seoul-100 aspect-[4/3] shadow-xs">
+                        <img
+                            id="top-slide-image"
+                            src="โลโก้1.jpg"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/DCE8F0/4B748A?text=RAGEIN+SEOUL';"
+                            alt="RAGEIN SEOUL Highlight Slide"
+                            class="w-full h-full object-cover transition-all duration-300"
+                        >
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-seoul-900/75 via-seoul-900/30 to-transparent p-4 text-white">
+                            <div id="top-slide-tag" class="text-[10px] tracking-[0.16em] uppercase text-seoul-200 font-semibold">HIGHLIGHT 01</div>
+                            <div id="top-slide-title" class="text-sm font-semibold mt-0.5">RAGEIN SEOUL SIGNATURE</div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="stepTopSlide(-1)"
+                            aria-label="Previous Slide"
+                            class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-seoul-800 flex items-center justify-center shadow-xs transition cursor-pointer"
+                        >
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="stepTopSlide(1)"
+                            aria-label="Next Slide"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-seoul-800 flex items-center justify-center shadow-xs transition cursor-pointer"
+                        >
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                    <div id="top-slide-dots" class="flex items-center justify-center gap-2 mt-3"></div>
+                </div>
+            </div>
+
+            <!-- Story Highlights Strip -->
+            <div class="px-5 sm:px-8 py-4 bg-white border-t border-seoul-100">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-[11px] font-semibold tracking-[0.14em] uppercase text-seoul-600">
+                        IG STORY HIGHLIGHTS · ไฮไลต์ร้าน
+                    </span>
+                    <button
+                        type="button"
+                        onclick="openStoryModal()"
+                        class="admin-only hidden text-[11px] font-semibold text-seoul-700 hover:text-seoul-900 underline cursor-pointer"
+                    >
+                        + เพิ่มไฮไลต์ / ADD STORY
+                    </button>
+                </div>
+                <div id="stories-strip" class="flex items-center gap-4 overflow-x-auto no-scrollbar py-1"></div>
+            </div>
+        </section>
+
+        <!-- Admin Console (Unlocked with SEOUL2026) -->
+        <section id="admin-panel" class="hidden bg-seoul-100/90 border-2 border-seoul-400 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-seoul-300/70 pb-4">
+                <div>
+                    <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-seoul-700">ADMIN CONSOLE · SEOUL2026 UNLOCKED</span>
+                    <h2 class="pageant-display text-lg sm:text-xl text-seoul-900 mt-0.5">แผงควบคุมเจ้าของร้าน · RAGEIN SEOUL</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="resetQueueBatch()"
+                        class="px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold tracking-[0.12em] uppercase transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i>RESET BATCH (5 SLOTS)
+                    </button>
+                    <button
+                        type="button"
+                        onclick="resetAllDefaultData()"
+                        class="px-3.5 py-2 rounded-xl bg-white hover:bg-seoul-50 text-seoul-700 border border-seoul-300 text-xs font-medium transition cursor-pointer"
+                    >
+                        รีเซ็ตค่าเริ่มต้น
+                    </button>
+                    <button
+                        type="button"
+                        onclick="lockAdminMode()"
+                        class="px-3.5 py-2 rounded-xl bg-seoul-800 hover:bg-seoul-900 text-white text-xs font-medium transition cursor-pointer"
+                    >
+                        ล็อกระบบ · LOCK
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Brand Logo Updater -->
+                <div class="bg-white rounded-2xl p-4 border border-seoul-200 space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-[0.12em] text-seoul-800">1. เปลี่ยนโลโก้ร้าน / LOGO</div>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onchange="handleImageFileInput(event, 'admin-logo-url', (url) => updateBrandLogo(url))"
+                        class="block w-full text-[11px] text-seoul-700 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-seoul-100 file:text-seoul-800 file:font-semibold hover:file:bg-seoul-200"
+                    >
+                    <div class="flex gap-2">
+                        <input
+                            id="admin-logo-url"
+                            type="text"
+                            placeholder="วางลิงก์รูปโลโก้..."
+                            class="w-full px-3 py-1.5 text-xs rounded-xl border border-seoul-200 bg-seoul-50 focus:outline-none focus:border-seoul-500"
+                        >
+                        <button
+                            type="button"
+                            onclick="applyLogoFromInput()"
+                            class="px-3 py-1.5 rounded-xl bg-seoul-600 text-white text-xs font-semibold shrink-0 cursor-pointer"
+                        >
+                            บันทึก
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add Service Rate -->
+                <div class="bg-white rounded-2xl p-4 border border-seoul-200 space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-[0.12em] text-seoul-800">2. เพิ่มบริการ &amp; เรทราคา</div>
+                    <button
+                        type="button"
+                        onclick="openServiceEditorModal(null)"
+                        class="w-full py-2 px-3 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold tracking-[0.1em] transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-plus mr-1.5"></i>เพิ่มบริการใหม่ (EN / TH + รูป)
+                    </button>
+                    <p class="text-[11px] text-seoul-600">แก้ไขหรือลบบริการเดิมได้จากปุ่มบนการ์ดราคาด้านล่าง</p>
+                </div>
+
+                <!-- Add Collection / Muse Item -->
+                <div class="bg-white rounded-2xl p-4 border border-seoul-200 space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-[0.12em] text-seoul-800">3. เพิ่มคอลเลกชัน / นางแบบ</div>
+                    <button
+                        type="button"
+                        onclick="openGalleryEditorModal(null)"
+                        class="w-full py-2 px-3 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold tracking-[0.1em] transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-images mr-1.5"></i>เพิ่มผลงานสองภาษา (EN / TH)
+                    </button>
+                    <p class="text-[11px] text-seoul-600">อัปโหลดไฟล์จากเครื่องหรือวาง URL รูปภาพได้ทันที</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-Slot Batch Queue System -->
+        <section id="queue-section" class="bg-white rounded-3xl border border-seoul-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-seoul-600">5-SLOT BATCH QUEUE · จำกัดรอบละ 5 คิว</span>
+                    <h2 class="seoul-display text-lg sm:text-2xl text-seoul-900 mt-0.5">สถานะคิวรอบปัจจุบัน · QUEUE BOARD</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="px-3.5 py-2 rounded-2xl bg-seoul-50 border border-seoul-200 text-right tabular-nums">
+                        <div class="text-[10px] uppercase tracking-[0.14em] text-seoul-600">รอบที่ / BATCH</div>
+                        <div id="batch-number-display" class="text-sm font-bold text-seoul-900">#1</div>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-2xl bg-seoul-100 border border-seoul-300 text-right tabular-nums">
+                        <div class="text-[10px] uppercase tracking-[0.14em] text-seoul-700">ว่าง / REMAINING</div>
+                        <div id="slots-available-display" class="text-sm font-bold text-seoul-700">5 / 5</div>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-2xl bg-atelier-cream border border-atelier-warm text-right tabular-nums">
+                        <div class="text-[10px] uppercase tracking-[0.14em] text-seoul-700">เสร็จแล้ว / DONE</div>
+                        <div id="slots-completed-display" class="text-sm font-bold text-seoul-900">0 / 5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="queue-banner-status" class="rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium bg-seoul-50 border border-seoul-200 text-seoul-800 flex items-center justify-between gap-3">
+                <span id="queue-banner-text">กำลังเปิดรับคิวรอบนี้ 5 คิว สามารถกดจองคิวที่ต้องการได้เลยค่ะ</span>
+                <span id="queue-batch-pill" class="px-3 py-1 rounded-full bg-seoul-600 text-white text-[11px] font-semibold shrink-0">AVAILABLE · ว่าง 5 คิว</span>
+            </div>
+
+            <div id="queue-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
+        </section>
+
+        <!-- Editable Bilingual Services & Rates (EN + TH) + Price Estimator -->
+        <section id="services-section" class="bg-white rounded-3xl border border-seoul-200/90 p-5 sm:p-7 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-seoul-100 pb-4">
+                <div>
+                    <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-seoul-600">SERVICES &amp; RATES · ENGLISH &amp; ภาษาไทย</span>
+                    <h2 class="seoul-display text-lg sm:text-2xl text-seoul-900 mt-0.5">รายการบริการ &amp; เรทราคา</h2>
+                </div>
+                <button
+                    type="button"
+                    onclick="openServiceEditorModal(null)"
+                    class="admin-only hidden px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold cursor-pointer"
+                >
+                    <i class="fa-solid fa-plus mr-1"></i>เพิ่มบริการ / ADD SERVICE
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Service Rate Cards -->
+                <div id="services-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+                <!-- Interactive Multi-Service Price Estimator -->
+                <aside class="lg:col-span-4 bg-seoul-50 rounded-2xl border border-seoul-200 p-5 space-y-4">
+                    <div>
+                        <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-seoul-600">PRICE ESTIMATOR · คำนวณงบ</span>
+                        <h3 class="text-sm font-bold text-seoul-900 mt-0.5">คำนวณราคาบริการเบื้องต้น</h3>
+                        <p class="text-xs text-seoul-600 mt-0.5">ติ๊กเลือกบริการที่สนใจเพื่อดูยอดประเมิน</p>
+                    </div>
+
+                    <div id="estimator-checklist" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+                    <div class="pt-3 border-t border-seoul-200 space-y-1.5 tabular-nums">
+                        <div class="flex items-center justify-between text-xs text-seoul-700">
+                            <span>งบประมาณเริ่มต้น (EST. FROM)</span>
+                            <span id="estimator-total" class="text-base font-bold text-seoul-900">0 ฿</span>
+                        </div>
+                        <p id="estimator-selected-summary" class="text-[11px] text-seoul-600 leading-relaxed">
+                            ยังไม่ได้เลือกรายการ · No service selected yet
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="applyEstimatedToBooking()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold tracking-[0.12em] uppercase transition cursor-pointer"
+                    >
+                        ส่งรายการไปหน้าจองคิว · USE IN BOOKING
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Interactive Before / After Comparison Slider & Tone Switcher -->
+        <section id="before-after-section" class="bg-white rounded-3xl border border-seoul-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-seoul-600">BEFORE &amp; AFTER SLIDER · ลากเทียบงานจริง</span>
+                    <h2 id="ba-title-en" class="seoul-display text-lg sm:text-2xl text-seoul-900 mt-0.5">KOREAN GLASS SKIN &amp; SILHOUETTE RETOUCH</h2>
+                    <p id="ba-title-th" class="text-xs font-semibold text-seoul-700 mt-0.5">เปรียบเทียบก่อน - หลังรีทัชสไตล์เกาหลี</p>
+                    <p id="ba-desc-both" class="text-xs text-seoul-700 mt-1.5 max-w-2xl"></p>
+                </div>
+                <button
+                    type="button"
+                    onclick="openBeforeAfterEditorModal()"
+                    class="admin-only hidden px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold cursor-pointer"
+                >
+                    <i class="fa-solid fa-pen-to-square mr-1.5"></i>แก้ไขรูป Before / After
+                </button>
+            </div>
+
+            <!-- 4 Korean Tone Presets -->
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-seoul-600 mr-1">K-TONE PRESETS:</span>
+                <button type="button" data-tone="tone-seoul-clean" onclick="setTonePreset('tone-seoul-clean', this)" class="tone-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-seoul-600 text-white transition cursor-pointer">
+                    Seoul Sky Clean
+                </button>
+                <button type="button" data-tone="tone-peach-glow" onclick="setTonePreset('tone-peach-glow', this)" class="tone-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-seoul-100 text-seoul-800 hover:bg-seoul-200 transition cursor-pointer">
+                    Glass Peach Glow
+                </button>
+                <button type="button" data-tone="tone-creamy-milky" onclick="setTonePreset('tone-creamy-milky', this)" class="tone-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-seoul-100 text-seoul-800 hover:bg-seoul-200 transition cursor-pointer">
+                    Creamy Milky
+                </button>
+                <button type="button" data-tone="tone-idol-spotlight" onclick="setTonePreset('tone-idol-spotlight', this)" class="tone-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-seoul-100 text-seoul-800 hover:bg-seoul-200 transition cursor-pointer">
+                    K-Idol Spotlight
+                </button>
+            </div>
+
+            <!-- Draggable Comparison Box -->
+            <div id="ba-container" class="ba-container rounded-2xl border border-seoul-200 bg-seoul-100 aspect-[16/10] sm:aspect-[16/9] max-h-[520px] w-full">
+                <!-- Base Layer: BEFORE -->
+                <img
+                    id="ba-before-img"
+                    src="https://placehold.co/1200x750/D7D2C8/1E2D36?text=BEFORE+%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%A3%E0%B8%B5%E0%B8%97%E0%B8%B1%E0%B8%8A"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1200x750/D7D2C8/1E2D36?text=BEFORE';"
+                    alt="Before Retouch"
+                    class="w-full h-full object-cover block"
+                >
+                <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/90 text-seoul-900 text-[11px] font-bold tracking-[0.12em] uppercase shadow-xs">
+                    BEFORE · ก่อนทำ
+                </span>
+
+                <!-- Clipped Layer: AFTER -->
+                <div id="ba-after-layer" class="ba-after-layer" style="width: 50%;">
+                    <img
+                        id="ba-after-img"
+                        src="https://placehold.co/1200x750/DCE9F2/1E2D36?text=AFTER+%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A3%E0%B8%B5%E0%B8%97%E0%B8%B1%E0%B8%8A+KOREAN+STYLE"
+                        onerror="this.onerror=null; this.src='https://placehold.co/1200x750/DCE9F2/1E2D36?text=AFTER';"
+                        alt="After Retouch"
+                        class="w-full h-full object-cover block tone-seoul-clean"
+                    >
+                    <span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-seoul-600 text-white text-[11px] font-bold tracking-[0.12em] uppercase shadow-xs">
+                        AFTER · หลังทำ
+                    </span>
+                </div>
+
+                <!-- Divider & Handle -->
+                <div id="ba-divider" class="ba-divider" style="left: 50%;"></div>
+                <div id="ba-handle" class="ba-handle" style="left: 50%;">
+                    <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Accessible Range Slider Companion -->
+            <div class="flex items-center gap-3 pt-1">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-seoul-600 shrink-0">SLIDER</span>
+                <input
+                    id="ba-range-input"
+                    type="range"
+                    min="5"
+                    max="95"
+                    value="50"
+                    oninput="setBeforeAfterSplitPercent(this.value)"
+                    class="w-full accent-seoul-600 cursor-pointer"
+                >
+                <span id="ba-split-label" class="text-xs font-bold text-seoul-800 tabular-nums shrink-0">50%</span>
+            </div>
+        </section>
+
+        <!-- Bilingual Collection & Muse Gallery (EN + TH + Lightbox) -->
+        <section id="gallery-section" class="bg-white rounded-3xl border border-seoul-200/90 p-5 sm:p-7 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-seoul-100 pb-4">
+                <div>
+                    <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-seoul-600">PORTFOLIO · ENGLISH &amp; ภาษาไทย</span>
+                    <h2 class="seoul-display text-lg sm:text-2xl text-seoul-900 mt-0.5">คอลเลกชัน &amp; ภาพนางแบบ</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-tab="all" onclick="setGalleryTab('all', this)" class="gallery-tab px-4 py-2 rounded-full text-xs font-semibold bg-seoul-600 text-white transition cursor-pointer">
+                        ALL · ทั้งหมด
+                    </button>
+                    <button type="button" data-tab="collection" onclick="setGalleryTab('collection', this)" class="gallery-tab px-4 py-2 rounded-full text-xs font-semibold bg-seoul-100 text-seoul-800 hover:bg-seoul-200 transition cursor-pointer">
+                        COLLECTION · คอลเลกชัน
+                    </button>
+                    <button type="button" data-tab="muse" onclick="setGalleryTab('muse', this)" class="gallery-tab px-4 py-2 rounded-full text-xs font-semibold bg-seoul-100 text-seoul-800 hover:bg-seoul-200 transition cursor-pointer">
+                        MUSE · นางแบบ
+                    </button>
+                    <button
+                        type="button"
+                        onclick="openGalleryEditorModal(null)"
+                        class="admin-only hidden px-4 py-2 rounded-full text-xs font-semibold bg-seoul-800 text-white hover:bg-seoul-900 transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-plus mr-1"></i>เพิ่มผลงาน
+                    </button>
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- Booking Form & 3D Holographic VIP Pass + Instagram Dispatch -->
+        <section id="booking-section" class="bg-white rounded-3xl border border-seoul-200/90 p-5 sm:p-7 shadow-sm space-y-6">
+            <div class="border-b border-seoul-100 pb-4">
+                <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-seoul-600">INSTAGRAM QUEUE RESERVATION · ส่งใบคิวไป IG</span>
+                <h2 class="seoul-display text-lg sm:text-2xl text-seoul-900 mt-0.5">จองคิว &amp; บัตรคิวโฮโลแกรม 3 มิติ</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Booking Form -->
+                <form id="booking-form" onsubmit="submitQueueBooking(event)" class="lg:col-span-7 bg-seoul-50/80 rounded-2xl border border-seoul-200 p-5 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-name" class="block text-xs font-semibold text-seoul-900 mb-1">
+                                ชื่อลูกค้า / CUSTOMER NAME <span class="text-seoul-600">*</span>
+                            </label>
+                            <input
+                                id="booking-name"
+                                type="text"
+                                required
+                                oninput="renderVipPassPreview()"
+                                placeholder="เช่น มินนี่ / Minnie"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-seoul-200 text-xs sm:text-sm focus:outline-none focus:border-seoul-500"
+                            >
+                        </div>
+                        <div>
+                            <label for="booking-ig" class="block text-xs font-semibold text-seoul-900 mb-1">
+                                IG HANDLE <span class="text-seoul-600">*</span>
+                            </label>
+                            <input
+                                id="booking-ig"
+                                type="text"
+                                required
+                                oninput="renderVipPassPreview()"
+                                placeholder="@your_instagram"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-seoul-200 text-xs sm:text-sm focus:outline-none focus:border-seoul-500"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-slot" class="block text-xs font-semibold text-seoul-900 mb-1">
+                                เลือกคิวว่าง (รอบละ 5 คิว)
+                            </label>
+                            <select
+                                id="booking-slot"
+                                onchange="renderVipPassPreview()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-seoul-200 text-xs sm:text-sm focus:outline-none focus:border-seoul-500"
+                            ></select>
+                        </div>
+                        <div>
+                            <label for="booking-service" class="block text-xs font-semibold text-seoul-900 mb-1">
+                                บริการที่ต้องการจอง (EN / TH)
+                            </label>
+                            <select
+                                id="booking-service"
+                                onchange="renderVipPassPreview()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-seoul-200 text-xs sm:text-sm focus:outline-none focus:border-seoul-500"
+                            ></select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-budget" class="block text-xs font-semibold text-seoul-900 mb-1">
+                                งบประมาณโดยประมาณ / BUDGET (฿)
+                            </label>
+                            <input
+                                id="booking-budget"
+                                type="text"
+                                oninput="renderVipPassPreview()"
+                                placeholder="เช่น 100 - 390 ฿ หรือ 300 ฿"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-seoul-200 text-xs sm:text-sm focus:outline-none focus:border-seoul-500"
+                            >
+                        </div>
+                        <div>
+                            <label for="booking-ref" class="block text-xs font-semibold text-seoul-900 mb-1">
+                                ลิงก์อ้างอิง / REFERENCE LINK
+                            </label>
+                            <input
+                                id="booking-ref"
+                                type="text"
+                                oninput="renderVipPassPreview()"
+                                placeholder="https://... หรือชื่อคอลเลกชัน"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-seoul-200 text-xs sm:text-sm focus:outline-none focus:border-seoul-500"
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="booking-note" class="block text-xs font-semibold text-seoul-900 mb-1">
+                            รายละเอียดเพิ่มเติม / NOTES (EN / TH)
+                        </label>
+                        <textarea
+                            id="booking-note"
+                            rows="3"
+                            oninput="renderVipPassPreview()"
+                            placeholder="ระบุโทนสี ชุดราตรี รายละเอียดใบหน้า หรือสไตล์ที่ต้องการ..."
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-seoul-200 text-xs sm:text-sm focus:outline-none focus:border-seoul-500"
+                        ></textarea>
+                    </div>
+
+                    <button
+                        id="booking-submit-btn"
+                        type="submit"
+                        class="w-full py-3 px-5 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase shadow-xs transition cursor-pointer"
+                    >
+                        <i class="fa-brands fa-instagram mr-1.5"></i>ยืนยันจองคิว &amp; สร้างบัตร VIP 3 มิติ
+                    </button>
+                </form>
+
+                <!-- 3D Holographic VIP Pass & IG Dispatch -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="holo-perspective">
+                        <div
+                            id="vip-holo-card"
+                            class="holo-card rounded-2xl bg-gradient-to-br from-seoul-600 via-seoul-500 to-seoul-700 text-white p-5 shadow-md border border-white/30"
+                        >
+                            <div class="holo-sheen"></div>
+                            <div class="relative z-10 flex items-center justify-between gap-2 pb-3 border-b border-white/20">
+                                <div class="flex items-center gap-2.5">
+                                    <img
+                                        data-brand-logo
+                                        src="โลโก้1.jpg"
+                                        onerror="this.onerror=null; this.src='https://placehold.co/60x60/DCE8F0/4B748A?text=R';"
+                                        alt="RAGEIN SEOUL Logo"
+                                        class="w-9 h-9 rounded-lg object-cover border border-white/40"
+                                    >
+                                    <div>
+                                        <div class="text-[10px] tracking-[0.18em] uppercase text-seoul-100">3D HOLOGRAPHIC VIP PASS</div>
+                                        <div class="text-xs font-bold tracking-[0.14em]">RAGEIN SEOUL</div>
+                                    </div>
+                                </div>
+                                <span id="vip-pass-slot" class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold tabular-nums">
+                                    SLOT #--
+                                </span>
+                            </div>
+
+                            <div class="relative z-10 py-3.5 space-y-1.5 text-xs">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-seoul-100">GUEST / ลูกค้า:</span>
+                                    <span id="vip-pass-guest" class="font-semibold text-right">รอการจองคิว</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-seoul-100">SERVICE / บริการ:</span>
+                                    <span id="vip-pass-service" class="font-semibold text-right">Photo Retouch · รีทัชรูป</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-seoul-100">BUDGET / งบ:</span>
+                                    <span id="vip-pass-budget" class="font-semibold text-right">-</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-seoul-100">STORE IG:</span>
+                                    <span class="font-semibold text-right">@ragein_seoul.official</span>
+                                </div>
+                            </div>
+
+                            <div class="relative z-10 pt-2 border-t border-white/20 flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-seoul-100">
+                                <span>BATCH LIMIT · 5 SLOTS</span>
+                                <span>OWNER @ragein_nn</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bilingual Summary Box & Direct IG DM Links -->
+                    <div class="bg-seoul-50 rounded-2xl border border-seoul-200 p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-seoul-800">
+                                ข้อความสรุปสำหรับส่ง IG (EN / TH)
+                            </span>
+                            <button
+                                type="button"
+                                onclick="copyBookingSummary()"
+                                class="px-3 py-1 rounded-lg bg-white hover:bg-seoul-100 border border-seoul-300 text-[11px] font-semibold text-seoul-800 transition cursor-pointer"
+                            >
+                                <i class="fa-regular fa-copy mr-1"></i>คัดลอก · COPY
+                            </button>
+                        </div>
+                        <textarea
+                            id="ig-summary-text"
+                            rows="6"
+                            readonly
+                            class="w-full p-3 rounded-xl bg-white border border-seoul-200 text-[11px] text-seoul-800 leading-relaxed focus:outline-none"
+                        ></textarea>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <a
+                                href="https://ig.me/m/ragein_seoul.official"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="py-2.5 px-3 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-center text-xs font-semibold transition"
+                            >
+                                <i class="fa-brands fa-instagram mr-1"></i>DM @ragein_seoul.official
+                            </a>
+                            <a
+                                href="https://ig.me/m/ragein_nn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="py-2.5 px-3 rounded-xl bg-white hover:bg-seoul-100 text-seoul-800 border border-seoul-300 text-center text-xs font-semibold transition"
+                            >
+                                <i class="fa-brands fa-instagram mr-1"></i>DM @ragein_nn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white/95 border-t border-seoul-200 py-8 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-seoul-700">
+            <div class="flex items-center gap-3">
+                <img
+                    data-brand-logo
+                    src="โลโก้1.jpg"
+                    onerror="this.onerror=null; this.src='https://placehold.co/64x64/DCE8F0/4B748A?text=R';"
+                    alt="RAGEIN SEOUL Logo"
+                    class="w-9 h-9 rounded-lg object-cover border border-seoul-200"
+                >
+                <div>
+                    <div class="pageant-display text-xs text-seoul-900">RAGEIN SEOUL</div>
+                    <div class="text-[11px] text-seoul-600">Korean Retouch · Muse · Gown Art · 5 Slots / Batch</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="https://instagram.com/ragein_seoul.official" target="_blank" rel="noopener noreferrer" class="hover:text-seoul-900 font-medium">
+                    <i class="fa-brands fa-instagram mr-1"></i>@ragein_seoul.official
+                </a>
+                <a href="https://instagram.com/ragein_nn" target="_blank" rel="noopener noreferrer" class="hover:text-seoul-900 font-medium">
+                    <i class="fa-brands fa-instagram mr-1"></i>@ragein_nn
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Glass Dock Navigation -->
+    <div class="fixed bottom-4 inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
+        <div class="pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-full bg-white/90 backdrop-blur-md border border-seoul-200 shadow-lg text-[11px] font-semibold text-seoul-800">
+            <a href="#queue-section" class="px-3 py-1.5 rounded-full hover:bg-seoul-100 transition">คิว 5</a>
+            <a href="#services-section" class="px-3 py-1.5 rounded-full hover:bg-seoul-100 transition">ราคา</a>
+            <a href="#before-after-section" class="px-3 py-1.5 rounded-full hover:bg-seoul-100 transition">ก่อน-หลัง</a>
+            <a href="#gallery-section" class="px-3 py-1.5 rounded-full hover:bg-seoul-100 transition">ผลงาน</a>
+            <a href="#booking-section" class="px-3.5 py-1.5 rounded-full bg-seoul-600 text-white hover:bg-seoul-700 transition">จองคิว</a>
+        </div>
+    </div>
+
+    <!-- Admin Password Modal (SEOUL2026) -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-seoul-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-seoul-200 max-w-sm w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="seoul-display text-sm text-seoul-900">OWNER LOGIN · รหัสเจ้าของร้าน</h3>
+                <button type="button" onclick="closeModal('admin-modal')" class="text-seoul-500 hover:text-seoul-900 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-seoul-600">กรอกรหัสผ่านเพื่อปลดล็อกโหมดแก้ไขคิว บริการ รูปภาพ และคอลเลกชัน</p>
+            <input
+                id="admin-pass-input"
+                type="password"
+                placeholder="กรอกรหัสผ่านเจ้าของร้าน..."
+                onkeydown="if(event.key==='Enter') verifyAdminPassword()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-seoul-50 border border-seoul-200 text-sm focus:outline-none focus:border-seoul-500"
+            >
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="closeModal('admin-modal')" class="px-4 py-2 rounded-xl text-xs font-medium text-seoul-700 hover:bg-seoul-100 cursor-pointer">
+                    ยกเลิก
+                </button>
+                <button type="button" onclick="verifyAdminPassword()" class="px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold cursor-pointer">
+                    ปลดล็อก · UNLOCK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilingual Gallery Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-seoul-900/70 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('lightbox-modal')">
+        <div class="bg-white rounded-3xl border border-seoul-200 max-w-2xl w-full overflow-hidden shadow-2xl space-y-4">
+            <div class="relative bg-seoul-100 aspect-[16/10] max-h-[420px]">
+                <img
+                    id="lightbox-img"
+                    src="โลโก้1.jpg"
+                    onerror="this.onerror=null; this.src='https://placehold.co/900x600/DCE9F2/1E2D36?text=RAGE-IN+SEOUL';"
+                    alt="Lightbox Preview"
+                    class="w-full h-full object-contain bg-seoul-100"
+                >
+                <button
+                    type="button"
+                    onclick="closeModal('lightbox-modal')"
+                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-seoul-900 flex items-center justify-center shadow-sm cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="px-6 pb-6 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="lightbox-cat" class="px-3 py-0.5 rounded-full bg-seoul-600 text-white text-[10px] font-bold uppercase tracking-[0.12em]"></span>
+                    <span id="lightbox-tag-en" class="px-2.5 py-0.5 rounded-full bg-seoul-100 text-seoul-800 text-[10px] font-semibold"></span>
+                    <span id="lightbox-tag-th" class="px-2.5 py-0.5 rounded-full bg-atelier-cream text-seoul-800 text-[10px] font-semibold"></span>
+                </div>
+                <div>
+                    <h3 id="lightbox-title-en" class="seoul-display text-base sm:text-lg text-seoul-900"></h3>
+                    <p id="lightbox-title-th" class="text-xs sm:text-sm font-semibold text-seoul-700"></p>
+                </div>
+                <p id="lightbox-desc-en" class="text-xs text-seoul-700 leading-relaxed"></p>
+                <p id="lightbox-desc-th" class="text-xs text-seoul-600 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Rate Editor Modal (EN + TH) -->
+    <div id="service-modal" class="hidden fixed inset-0 z-50 bg-seoul-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-seoul-200 max-w-md w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="service-modal-title" class="seoul-display text-sm text-seoul-900">จัดการบริการ &amp; เรทราคา (EN / TH)</h3>
+                <button type="button" onclick="closeModal('service-modal')" class="text-seoul-500 hover:text-seoul-900 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <input id="svc-edit-id" type="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">ENGLISH NAME (EN)</label>
+                    <input id="svc-name-en" type="text" placeholder="e.g. Photo Retouch" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">ชื่อภาษาไทย (TH)</label>
+                    <input id="svc-name-th" type="text" placeholder="เช่น รีทัชรูป" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">PRICE DISPLAY (เช่น 100 - 390 ฿)</label>
+                    <input id="svc-price-label" type="text" placeholder="100 - 390 ฿" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">NUMERIC ESTIMATE (ตัวเลข ฿)</label>
+                    <input id="svc-price-num" type="number" min="0" placeholder="100" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">DESCRIPTION (EN / TH)</label>
+                <input id="svc-desc" type="text" placeholder="รายละเอียดบริการสองภาษา..." class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">UPLOAD IMAGE FILE OR PASTE URL</label>
+                <input type="file" accept="image/*" onchange="handleImageFileInput(event, 'svc-image-url')" class="block w-full text-[11px] mb-2">
+                <input id="svc-image-url" type="text" placeholder="https://... หรืออัปโหลดไฟล์ด้านบน" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('service-modal')" class="px-4 py-2 rounded-xl text-xs text-seoul-700 hover:bg-seoul-100 cursor-pointer">ยกเลิก</button>
+                <button type="button" onclick="saveServiceFromModal()" class="px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold cursor-pointer">บันทึกบริการ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Before / After Editor Modal -->
+    <div id="ba-modal" class="hidden fixed inset-0 z-50 bg-seoul-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-seoul-200 max-w-md w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="seoul-display text-sm text-seoul-900">แก้ไขรูป BEFORE &amp; AFTER</h3>
+                <button type="button" onclick="closeModal('ba-modal')" class="text-seoul-500 hover:text-seoul-900 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">CASE TITLE (EN)</label>
+                    <input id="ba-input-title-en" type="text" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">หัวข้อเคส (TH)</label>
+                    <input id="ba-input-title-th" type="text" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">DESCRIPTION (EN / TH)</label>
+                <input id="ba-input-desc" type="text" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">BEFORE IMAGE (UPLOAD FILE OR URL)</label>
+                <input type="file" accept="image/*" onchange="handleImageFileInput(event, 'ba-input-before-url')" class="block w-full text-[11px] mb-1.5">
+                <input id="ba-input-before-url" type="text" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">AFTER IMAGE (UPLOAD FILE OR URL)</label>
+                <input type="file" accept="image/*" onchange="handleImageFileInput(event, 'ba-input-after-url')" class="block w-full text-[11px] mb-1.5">
+                <input id="ba-input-after-url" type="text" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('ba-modal')" class="px-4 py-2 rounded-xl text-xs text-seoul-700 hover:bg-seoul-100 cursor-pointer">ยกเลิก</button>
+                <button type="button" onclick="saveBeforeAfterFromModal()" class="px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold cursor-pointer">บันทึก Before / After</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilingual Collection & Muse Editor Modal (EN + TH) -->
+    <div id="gallery-modal" class="hidden fixed inset-0 z-50 bg-seoul-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-seoul-200 max-w-md w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="gallery-modal-title" class="seoul-display text-sm text-seoul-900">จัดการคอลเลกชัน &amp; นางแบบ (EN / TH)</h3>
+                <button type="button" onclick="closeModal('gallery-modal')" class="text-seoul-500 hover:text-seoul-900 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <input id="gal-edit-id" type="hidden">
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">CATEGORY / หมวดหมู่</label>
+                <select id="gal-category" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                    <option value="collection">COLLECTION · คอลเลกชัน</option>
+                    <option value="muse">MUSE · นางแบบ</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">ENGLISH TITLE (EN)</label>
+                    <input id="gal-title-en" type="text" placeholder="e.g. Sky Muse Gown" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">ชื่อผลงานไทย (TH)</label>
+                    <input id="gal-title-th" type="text" placeholder="เช่น ชุดราตรีฟ้าละมุน" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">ENGLISH TAG (EN)</label>
+                    <input id="gal-tag-en" type="text" placeholder="GOWN ART · 300 THB" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">ป้ายแท็กไทย (TH)</label>
+                    <input id="gal-tag-th" type="text" placeholder="วาดชุดราตรี 300 ฿" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">ENGLISH DESCRIPTION (EN)</label>
+                    <input id="gal-desc-en" type="text" placeholder="English caption..." class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-seoul-800 mb-1">คำอธิบายไทย (TH)</label>
+                    <input id="gal-desc-th" type="text" placeholder="รายละเอียดภาษาไทย..." class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">UPLOAD IMAGE FILE OR PASTE URL</label>
+                <input type="file" accept="image/*" onchange="handleImageFileInput(event, 'gal-image-url')" class="block w-full text-[11px] mb-1.5">
+                <input id="gal-image-url" type="text" placeholder="https://... หรืออัปโหลดไฟล์ด้านบน" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('gallery-modal')" class="px-4 py-2 rounded-xl text-xs text-seoul-700 hover:bg-seoul-100 cursor-pointer">ยกเลิก</button>
+                <button type="button" onclick="saveGalleryFromModal()" class="px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold cursor-pointer">บันทึกผลงาน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Highlight Editor Modal -->
+    <div id="story-modal" class="hidden fixed inset-0 z-50 bg-seoul-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-seoul-200 max-w-sm w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="seoul-display text-sm text-seoul-900">เพิ่มไฮไลต์สตอรี่ · ADD STORY</h3>
+                <button type="button" onclick="closeModal('story-modal')" class="text-seoul-500 hover:text-seoul-900 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">LABEL (EN / TH)</label>
+                <input id="story-label-input" type="text" placeholder="e.g. NEW MUSE · นางแบบใหม่" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold text-seoul-800 mb-1">UPLOAD IMAGE OR PASTE URL</label>
+                <input type="file" accept="image/*" onchange="handleImageFileInput(event, 'story-img-input')" class="block w-full text-[11px] mb-1.5">
+                <input id="story-img-input" type="text" placeholder="https://... หรืออัปโหลดไฟล์" class="w-full px-3 py-2 rounded-xl bg-seoul-50 border border-seoul-200 text-xs">
+            </div>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal('story-modal')" class="px-4 py-2 rounded-xl text-xs text-seoul-700 hover:bg-seoul-100 cursor-pointer">ยกเลิก</button>
+                <button type="button" onclick="saveStoryFromModal()" class="px-4 py-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold cursor-pointer">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed top-20 right-4 z-50 opacity-0 pointer-events-none translate-y-2 bg-seoul-900 text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg border border-seoul-700">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        const ADMIN_PASSCODE = "SEOUL2026";
+        const STORAGE_KEY = "RAGEIN_SEOUL_STATE_V2";
+
+        function createDefaultState() {
+            return {
+                isAdmin: false,
+                starsEnabled: true,
+                brandLogo: "โลโก้1.jpg",
+                batchNumber: 1,
+                slots: [
+                    { slotNo: 1, status: "available", guestName: "", guestIg: "", serviceLabel: "", note: "", done: false },
+                    { slotNo: 2, status: "available", guestName: "", guestIg: "", serviceLabel: "", note: "", done: false },
+                    { slotNo: 3, status: "available", guestName: "", guestIg: "", serviceLabel: "", note: "", done: false },
+                    { slotNo: 4, status: "available", guestName: "", guestIg: "", serviceLabel: "", note: "", done: false },
+                    { slotNo: 5, status: "available", guestName: "", guestIg: "", serviceLabel: "", note: "", done: false }
+                ],
+                topSlides: [
+                    {
+                        tag: "SLIDE 01 · KOREAN ATELIER",
+                        title: "RAGEIN SEOUL · SKY & CLOUD CLEAN",
+                        caption: "งานรีทัชผิวใสสไตล์เกาหลี วาดชุดราตรี และภาพนางแบบโทนฟ้าตุ่น-ขาวละมุน จำกัดรอบละ 5 คิว ครบแล้วเปิดรับอีก 5 คิวใหม่ทันที",
+                        image: "โลโก้1.jpg"
+                    },
+                    {
+                        tag: "SLIDE 02 · BATCH OF 5",
+                        title: "5 QUEUES PER ROUND · FRESH RESET",
+                        caption: "เปิดรับรอบละ 5 คิว เพื่อคงคุณภาพงานละเอียดทุกชิ้น กดรีเซ็ตรอบใหม่ได้ทันทีเมื่อครบทั้ง 5 คิว",
+                        image: "https://placehold.co/900x675/DCE9F2/4B748A?text=5+SLOTS+PER+BATCH"
+                    },
+                    {
+                        tag: "SLIDE 03 · IG DISPATCH",
+                        title: "INSTANT IG BOOKING @ragein_seoul.official",
+                        caption: "สร้างบัตรคิวโฮโลแกรม 3 มิติ พร้อมข้อความสรุปสองภาษา EN + TH สำหรับส่งตรงไปที่ IG",
+                        image: "https://placehold.co/900x675/EFF5F9/3B5D70?text=@ragein_seoul.official"
+                    }
+                ],
+                stories: [
+                    { id: "st-1", label: "RATES · เรทราคา", image: "โลโก้1.jpg" },
+                    { id: "st-2", label: "MUSE · นางแบบ", image: "https://placehold.co/200x200/DCE9F2/4B748A?text=MUSE" },
+                    { id: "st-3", label: "GOWN · ชุดราตรี", image: "https://placehold.co/200x200/EFF5F9/4B748A?text=GOWN" },
+                    { id: "st-4", label: "RETOUCH · รีทัช", image: "https://placehold.co/200x200/E6EFF5/3B5D70?text=RETOUCH" }
+                ],
+                services: [
+                    {
+                        id: "svc-retouch",
+                        nameEn: "Photo Retouch",
+                        nameTh: "รีทัชรูป",
+                        priceLabel: "100 - 390 ฿",
+                        priceNum: 100,
+                        desc: "Korean tone & skin retouching · รีทัชภาพโทนเกาหลีละมุน ปรับแสงสี ผิวเนียน และสัดส่วนอย่างเป็นธรรมชาติ",
+                        image: "https://placehold.co/600x400/DCE9F2/1E2D36?text=RETOUCH+100-390"
+                    },
+                    {
+                        id: "svc-face",
+                        nameEn: "Facial / Head Edit",
+                        nameTh: "ทำหน้า",
+                        priceLabel: "100 - 200 ฿",
+                        priceNum: 100,
+                        desc: "Korean facial & head contour refinement · เก็บรายละเอียดใบหน้า โครงหน้า และผิวกระจ่างใสสไตล์โซล",
+                        image: "https://placehold.co/600x400/EFF5F9/1E2D36?text=FACE+100-200"
+                    },
+                    {
+                        id: "svc-makeup",
+                        nameEn: "Makeup Edit",
+                        nameTh: "แต่งหน้า",
+                        priceLabel: "25 - 30 ฿",
+                        priceNum: 25,
+                        desc: "Soft Korean editorial makeup · แต่งหน้าโทนใสละมุน ปัดแก้ม ลิปกลอส อายแชโดว์สไตล์เกาหลี",
+                        image: "https://placehold.co/600x400/E6EFF5/1E2D36?text=MAKEUP+25-30"
+                    },
+                    {
+                        id: "svc-gown",
+                        nameEn: "Evening Gown Illustration",
+                        nameTh: "วาดชุดราตรี",
+                        priceLabel: "300 ฿",
+                        priceNum: 300,
+                        desc: "Custom illustrated evening gown · วาดชุดราตรีดีไซน์หรูหรา ระบายชายกระโปรงและแสงเงาประณีต",
+                        image: "https://placehold.co/600x400/EFECE6/1E2D36?text=GOWN+ART+300"
+                    }
+                ],
+                beforeAfter: {
+                    titleEn: "KOREAN GLASS SKIN & SILHOUETTE RETOUCH",
+                    titleTh: "เปรียบเทียบก่อน - หลังรีทัชสไตล์เกาหลี",
+                    desc: "Drag the handle or slider to compare Before & After with 4 Korean tone presets · ลากเพื่อเทียบก่อน-หลังทำ",
+                    beforeImg: "https://placehold.co/1200x750/D7D2C8/1E2D36?text=BEFORE+%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%A3%E0%B8%B5%E0%B8%97%E0%B8%B1%E0%B8%8A",
+                    afterImg: "https://placehold.co/1200x750/DCE9F2/1E2D36?text=AFTER+%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A3%E0%B8%B5%E0%B8%97%E0%B8%B1%E0%B8%8A+KOREAN+STYLE"
+                },
+                gallery: [
+                    {
+                        id: "gal-1",
+                        category: "collection",
+                        titleEn: "SNOW SKY EVENING GOWN",
+                        titleTh: "คอลเลกชันชุดราตรีฟ้าหิมะ",
+                        tagEn: "GOWN ART · 300 THB",
+                        tagTh: "วาดชุดราตรี 300 ฿",
+                        descEn: "Soft pastel sky-blue and cloud-white evening gown illustration with delicate drapery.",
+                        descTh: "งานวาดชุดราตรีโทนฟ้าพาสเทลตัดขาวละมุน รายละเอียดชายผ้าพลิ้วไหว",
+                        image: "https://placehold.co/800x600/DCE9F2/1E2D36?text=SNOW+SKY+GOWN",
+                        likes: 24,
+                        liked: false
+                    },
+                    {
+                        id: "gal-2",
+                        category: "muse",
+                        titleEn: "SEOUL CLEAN MUSE #01",
+                        titleTh: "ภาพนางแบบโซลคลีน #01",
+                        tagEn: "RETOUCH · 100-390 THB",
+                        tagTh: "รีทัชรูป 100-390 ฿",
+                        descEn: "Clean luminous muse portrait with natural Korean studio skin tone and balance.",
+                        descTh: "ภาพนางแบบโทนสว่างคลีน ผิวใสธรรมชาติ สไตล์สตูดิโอเกาหลี",
+                        image: "https://placehold.co/800x600/EFF5F9/1E2D36?text=SEOUL+MUSE+01",
+                        likes: 31,
+                        liked: false
+                    },
+                    {
+                        id: "gal-3",
+                        category: "collection",
+                        titleEn: "SOFT GLOW MAKEUP & FACE",
+                        titleTh: "เซตแต่งหน้า & ทำหน้าละมุน",
+                        tagEn: "MAKEUP · 25-30 THB",
+                        tagTh: "แต่งหน้า 25-30 ฿",
+                        descEn: "Fresh Korean makeup and facial refinement with soft dewy highlights.",
+                        descTh: "แต่งหน้าและเก็บรายละเอียดใบหน้าให้ดูสดใสละมุนแบบสาวโซล",
+                        image: "https://placehold.co/800x600/E6EFF5/1E2D36?text=SOFT+GLOW+SET",
+                        likes: 19,
+                        liked: false
+                    }
+                ],
+                lastBooking: null
+            };
+        }
+
+        function loadState() {
+            const fallback = createDefaultState();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return {
+                    ...fallback,
+                    ...parsed,
+                    starsEnabled: typeof parsed.starsEnabled === "boolean" ? parsed.starsEnabled : true,
+                    slots: Array.isArray(parsed.slots) && parsed.slots.length === 5 ? parsed.slots : fallback.slots,
+                    topSlides: Array.isArray(parsed.topSlides) && parsed.topSlides.length > 0 ? parsed.topSlides : fallback.topSlides,
+                    stories: Array.isArray(parsed.stories) ? parsed.stories : fallback.stories,
+                    services: Array.isArray(parsed.services) && parsed.services.length > 0 ? parsed.services : fallback.services,
+                    beforeAfter: { ...fallback.beforeAfter, ...(parsed.beforeAfter || {}) },
+                    gallery: Array.isArray(parsed.gallery) ? parsed.gallery : fallback.gallery
+                };
+            } catch (err) {
+                console.error("Failed to load state:", err);
+                return fallback;
+            }
+        }
+
+        let appState = loadState();
+        let activeTopSlideIndex = 0;
+        let activeGalleryTab = "all";
+        let activeToneClass = "tone-seoul-clean";
+        let selectedEstimatorIds = new Set();
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.warn("Storage write error:", err);
+                showToast("หน่วยความจำเบราว์เซอร์เต็ม แนะนำให้ใช้ลิงก์รูปภาพแทนไฟล์ขนาดใหญ่ค่ะ");
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function showToast(message) {
+            const box = document.getElementById("toast-box");
+            const msg = document.getElementById("toast-message");
+            if (!box || !msg) return;
+            msg.textContent = message;
+            box.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+            box.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+                box.classList.remove("opacity-100", "translate-y-0");
+            }, 2800);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("hidden");
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add("hidden");
+        }
+
+        /* Upward-Floating Starfield Rising To Top */
+        function initFloatingStarfield() {
+            const layer = document.getElementById("floating-starfield");
+            if (!layer) return;
+            layer.innerHTML = "";
+
+            const starCount = 26;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement("i");
+                star.className = (i % 3 === 0 ? "fa-solid fa-sparkles rising-star" : "fa-solid fa-star rising-star");
+                const leftPct = ((i * 3.85) + ((i % 5) * 2.1)) % 98;
+                const sizePx = 9 + (i % 4) * 3;
+                const durationSec = 9 + (i % 7) * 2.2;
+                const delaySec = -((i * 1.37) % durationSec);
+                const driftPx = (i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 7);
+
+                star.style.left = `${leftPct}%`;
+                star.style.fontSize = `${sizePx}px`;
+                star.style.animationDuration = `${durationSec}s`;
+                star.style.animationDelay = `${delaySec.toFixed(2)}s`;
+                star.style.setProperty("--star-drift", `${driftPx}px`);
+                layer.appendChild(star);
+            }
+            syncFloatingStarsVisibility();
+        }
+
+        function syncFloatingStarsVisibility() {
+            const layer = document.getElementById("floating-starfield");
+            const label = document.getElementById("stars-toggle-label");
+            if (layer) {
+                layer.classList.toggle("hidden", !appState.starsEnabled);
+            }
+            if (label) {
+                label.textContent = appState.starsEnabled ? "STARS ON" : "STARS OFF";
+            }
+        }
+
+        function toggleFloatingStars() {
+            appState.starsEnabled = !appState.starsEnabled;
+            saveState();
+            syncFloatingStarsVisibility();
+            showToast(appState.starsEnabled ? "เปิดเอฟเฟกต์ดาวลอยขึ้นด้านบนแล้วค่ะ" : "ปิดเอฟเฟกต์ดาวลอยแล้วค่ะ");
+        }
+
+        /* Image Upload with Canvas Compression */
+        function handleImageFileInput(event, targetInputId, onDone) {
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const maxDim = 1000;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+
+                    if (targetInputId) {
+                        const inputEl = document.getElementById(targetInputId);
+                        if (inputEl) inputEl.value = compressedDataUrl;
+                    }
+                    if (typeof onDone === "function") {
+                        onDone(compressedDataUrl);
+                    }
+                    showToast("อัปโหลดรูปภาพเรียบร้อยแล้วค่ะ");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* Admin Password Gate (SEOUL2026) */
+        function openAdminModal() {
+            if (appState.isAdmin) {
+                lockAdminMode();
+                return;
+            }
+            const input = document.getElementById("admin-pass-input");
+            if (input) input.value = "";
+            openModal("admin-modal");
+            setTimeout(() => input && input.focus(), 60);
+        }
+
+        function verifyAdminPassword() {
+            const input = document.getElementById("admin-pass-input");
+            const code = (input ? input.value : "").trim();
+            if (code === ADMIN_PASSCODE) {
+                appState.isAdmin = true;
+                saveState();
+                closeModal("admin-modal");
+                renderAll();
+                showToast("ปลดล็อกโหมดเจ้าของร้านเรียบร้อยแล้วค่ะ");
+            } else {
+                showToast("รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้งนะคะ");
+            }
+        }
+
+        function lockAdminMode() {
+            appState.isAdmin = false;
+            saveState();
+            renderAll();
+            showToast("ล็อกโหมดเจ้าของร้านเรียบร้อยแล้วค่ะ");
+        }
+
+        function resetAllDefaultData() {
+            const keepAdmin = appState.isAdmin;
+            appState = createDefaultState();
+            appState.isAdmin = keepAdmin;
+            selectedEstimatorIds.clear();
+            saveState();
+            renderAll();
+            showToast("รีเซ็ตข้อมูลเป็นค่าเริ่มต้นเรียบร้อยแล้วค่ะ");
+        }
+
+        /* Brand Logo */
+        function updateBrandLogo(url) {
+            if (!url) return;
+            appState.brandLogo = url;
+            saveState();
+            renderBrandLogo();
+            showToast("อัปเดตโลโก้ RAGE-IN SEOUL เรียบร้อยแล้วค่ะ");
+        }
+
+        function applyLogoFromInput() {
+            const input = document.getElementById("admin-logo-url");
+            const url = (input ? input.value : "").trim();
+            if (!url) {
+                showToast("กรุณาเลือกรูปหรือวางลิงก์โลโก้ก่อนค่ะ");
+                return;
+            }
+            updateBrandLogo(url);
+        }
+
+        function renderBrandLogo() {
+            const logoUrl = appState.brandLogo || "โลโก้1.jpg";
+            document.querySelectorAll("img[data-brand-logo]").forEach((img) => {
+                img.src = logoUrl;
+            });
+        }
+
+        /* Top Slides & Stories */
+        function stepTopSlide(delta) {
+            const total = appState.topSlides.length;
+            if (!total) return;
+            activeTopSlideIndex = (activeTopSlideIndex + delta + total) % total;
+            renderTopSlides();
+        }
+
+        function renderTopSlides() {
+            const slides = appState.topSlides;
+            if (!slides.length) return;
+            if (activeTopSlideIndex >= slides.length) activeTopSlideIndex = 0;
+
+            const current = slides[activeTopSlideIndex];
+            const imgEl = document.getElementById("top-slide-image");
+            const tagEl = document.getElementById("top-slide-tag");
+            const titleEl = document.getElementById("top-slide-title");
+            const capEl = document.getElementById("hero-slide-caption");
+            const dotsEl = document.getElementById("top-slide-dots");
+
+            if (imgEl) imgEl.src = current.image || appState.brandLogo;
+            if (tagEl) tagEl.textContent = current.tag || "";
+            if (titleEl) titleEl.textContent = current.title || "";
+            if (capEl && current.caption) capEl.textContent = current.caption;
+
+            if (dotsEl) {
+                dotsEl.innerHTML = slides.map((_, idx) => `
+                    <button
+                        type="button"
+                        onclick="activeTopSlideIndex=${idx}; renderTopSlides();"
+                        aria-label="Slide ${idx + 1}"
+                        class="h-2 rounded-full transition-all cursor-pointer ${idx === activeTopSlideIndex ? "w-6 bg-seoul-600" : "w-2 bg-seoul-300"}"
+                    ></button>
+                `).join("");
+            }
+        }
+
+        function openStoryModal() {
+            if (!appState.isAdmin) {
+                openAdminModal();
+                return;
+            }
+            document.getElementById("story-label-input").value = "";
+            document.getElementById("story-img-input").value = "";
+            openModal("story-modal");
+        }
+
+        function saveStoryFromModal() {
+            const label = document.getElementById("story-label-input").value.trim() || "NEW HIGHLIGHT";
+            const image = document.getElementById("story-img-input").value.trim() || appState.brandLogo;
+            appState.stories.push({
+                id: "st-" + Date.now(),
+                label,
+                image
+            });
+            saveState();
+            closeModal("story-modal");
+            renderStories();
+            showToast("เพิ่มไฮไลต์สตอรี่เรียบร้อยแล้วค่ะ");
+        }
+
+        function deleteStory(id) {
+            if (!appState.isAdmin) return;
+            appState.stories = appState.stories.filter((s) => s.id !== id);
+            saveState();
+            renderStories();
+        }
+
+        function renderStories() {
+            const strip = document.getElementById("stories-strip");
+            if (!strip) return;
+            strip.innerHTML = appState.stories.map((st) => `
+                <div class="relative shrink-0 flex flex-col items-center w-20">
+                    <div class="story-ring rounded-full">
+                        <img
+                            src="${escapeHtml(st.image)}"
+                            onerror="this.onerror=null; this.src='https://placehold.co/150x150/DCE9F2/4B748A?text=IG';"
+                            alt="${escapeHtml(st.label)}"
+                            class="w-14 h-14 rounded-full object-cover bg-white border-2 border-white"
+                        >
+                    </div>
+                    <span class="text-[10px] text-seoul-800 font-medium text-center mt-1.5 line-clamp-2 leading-tight">
+                        ${escapeHtml(st.label)}
+                    </span>
+                    ${appState.isAdmin ? `
+                        <button
+                            type="button"
+                            onclick="deleteStory('${escapeHtml(st.id)}')"
+                            class="absolute -top-1 right-1 w-5 h-5 rounded-full bg-seoul-900 text-white text-[10px] flex items-center justify-center cursor-pointer"
+                            title="ลบไฮไลต์"
+                        >
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    ` : ""}
+                </div>
+            `).join("");
+        }
+
+        /* 5-Slot Batch Queue System */
+        function renderQueueBoard() {
+            const batchEl = document.getElementById("batch-number-display");
+            const availEl = document.getElementById("slots-available-display");
+            const doneEl = document.getElementById("slots-completed-display");
+            const bannerText = document.getElementById("queue-banner-text");
+            const bannerPill = document.getElementById("queue-batch-pill");
+            const gridEl = document.getElementById("queue-slots-grid");
+            const slotSelect = document.getElementById("booking-slot");
+            const submitBtn = document.getElementById("booking-submit-btn");
+
+            const availableSlots = appState.slots.filter((s) => s.status === "available");
+            const completedSlots = appState.slots.filter((s) => s.status === "booked" && s.done);
+            const isFull = availableSlots.length === 0;
+
+            if (batchEl) batchEl.textContent = "#" + appState.batchNumber;
+            if (availEl) availEl.textContent = `${availableSlots.length} / 5`;
+            if (doneEl) doneEl.textContent = `${completedSlots.length} / 5`;
+
+            if (bannerText && bannerPill) {
+                if (isFull) {
+                    bannerText.textContent = "คิวรอบนี้เต็มครบ 5 คิวแล้วค่ะ รอทางร้านทำเสร็จและกด Reset Batch เพื่อเปิดรับอีก 5 คิวใหม่นะคะ";
+                    bannerPill.textContent = "FULL · ครบ 5 คิวแล้ว";
+                    bannerPill.className = "px-3 py-1 rounded-full bg-seoul-800 text-white text-[11px] font-semibold shrink-0";
+                } else {
+                    bannerText.textContent = `กำลังเปิดรับคิวรอบที่ #${appState.batchNumber} (ว่าง ${availableSlots.length} จาก 5 คิว)`;
+                    bannerPill.textContent = `AVAILABLE · ว่าง ${availableSlots.length} คิว`;
+                    bannerPill.className = "px-3 py-1 rounded-full bg-seoul-600 text-white text-[11px] font-semibold shrink-0";
+                }
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = isFull;
+                submitBtn.classList.toggle("opacity-50", isFull);
+                submitBtn.classList.toggle("cursor-not-allowed", isFull);
+            }
+
+            if (slotSelect) {
+                if (isFull) {
+                    slotSelect.innerHTML = `<option value="">คิวรอบนี้เต็มแล้ว (รอเปิดรอบใหม่ 5 คิว)</option>`;
+                } else {
+                    slotSelect.innerHTML = availableSlots.map((s) => `
+                        <option value="${s.slotNo}">SLOT #${s.slotNo} · คิวที่ #${s.slotNo} (AVAILABLE)</option>
+                    `).join("");
+                }
+            }
+
+            if (gridEl) {
+                gridEl.innerHTML = appState.slots.map((slot) => {
+                    const isBooked = slot.status === "booked";
+                    const statusBadge = !isBooked
+                        ? `<span class="px-2.5 py-0.5 rounded-full bg-seoul-100 text-seoul-700 text-[10px] font-bold">AVAILABLE</span>`
+                        : slot.done
+                            ? `<span class="px-2.5 py-0.5 rounded-full bg-seoul-700 text-white text-[10px] font-bold">COMPLETED</span>`
+                            : `<span class="px-2.5 py-0.5 rounded-full bg-atelier-cream text-seoul-900 border border-atelier-warm text-[10px] font-bold">IN PROGRESS</span>`;
+
+                    return `
+                        <div class="rounded-2xl border ${isBooked ? "border-seoul-300 bg-seoul-50/70" : "border-seoul-200 bg-white"} p-4 flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-xs font-bold text-seoul-900 tabular-nums">SLOT #${slot.slotNo}</span>
+                                    ${statusBadge}
+                                </div>
+                                ${isBooked ? `
+                                    <div class="text-xs font-semibold text-seoul-900 truncate">${escapeHtml(slot.guestName)}</div>
+                                    <div class="text-[11px] text-seoul-600 truncate">${escapeHtml(slot.guestIg)}</div>
+                                    <div class="text-[11px] text-seoul-700 mt-1.5 line-clamp-2">${escapeHtml(slot.serviceLabel)}</div>
+                                ` : `
+                                    <p class="text-xs text-seoul-500 py-2">Available · คิวว่างพร้อมจอง</p>
+                                `}
+                            </div>
+                            <div class="space-y-1.5">
+                                ${!isBooked ? `
+                                    <button
+                                        type="button"
+                                        onclick="selectSlotAndScroll(${slot.slotNo})"
+                                        class="w-full py-1.5 px-3 rounded-xl bg-seoul-100 hover:bg-seoul-200 text-seoul-800 text-[11px] font-semibold transition cursor-pointer"
+                                    >
+                                        เลือกคิวนี้ · SELECT
+                                    </button>
+                                ` : ""}
+                                ${appState.isAdmin && isBooked ? `
+                                    <div class="flex gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="toggleSlotDone(${slot.slotNo})"
+                                            class="flex-1 py-1.5 px-2 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-[10px] font-semibold cursor-pointer"
+                                        >
+                                            ${slot.done ? "IN PROGRESS" : "MARK DONE"}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onclick="clearSingleSlot(${slot.slotNo})"
+                                            class="py-1.5 px-2.5 rounded-xl bg-white hover:bg-seoul-100 border border-seoul-300 text-seoul-800 text-[10px] font-semibold cursor-pointer"
+                                        >
+                                            CLEAR
+                                        </button>
+                                    </div>
+                                ` : ""}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function selectSlotAndScroll(slotNo) {
+            const slotSelect = document.getElementById("booking-slot");
+            if (slotSelect) {
+                slotSelect.value = String(slotNo);
+            }
+            renderVipPassPreview();
+            document.getElementById("booking-section")?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function toggleSlotDone(slotNo) {
+            if (!appState.isAdmin) return;
+            const target = appState.slots.find((s) => s.slotNo === slotNo);
+            if (!target) return;
+            target.done = !target.done;
+            saveState();
+            renderQueueBoard();
+            showToast(`อัปเดตสถานะคิว #${slotNo} แล้วค่ะ`);
+        }
+
+        function clearSingleSlot(slotNo) {
+            if (!appState.isAdmin) return;
+            const target = appState.slots.find((s) => s.slotNo === slotNo);
+            if (!target) return;
+            target.status = "available";
+            target.guestName = "";
+            target.guestIg = "";
+            target.serviceLabel = "";
+            target.budget = "";
+            target.refLink = "";
+            target.note = "";
+            target.done = false;
+            saveState();
+            renderQueueBoard();
+            showToast(`เปิดช่องคิว #${slotNo} ใหม่แล้วค่ะ`);
+        }
+
+        function resetQueueBatch() {
+            if (!appState.isAdmin) {
+                openAdminModal();
+                return;
+            }
+            appState.batchNumber += 1;
+            appState.slots = [1, 2, 3, 4, 5].map((num) => ({
+                slotNo: num,
+                status: "available",
+                guestName: "",
+                guestIg: "",
+                serviceLabel: "",
+                budget: "",
+                refLink: "",
+                note: "",
+                done: false
+            }));
+            saveState();
+            renderQueueBoard();
+            showToast(`เปิดรับคิวรอบใหม่ #${appState.batchNumber} อีก 5 คิวแล้วค่ะ`);
+        }
+
+        /* Bilingual Services & Rates (EN + TH) + Estimator + Booking Sync */
+        function renderServicesAndBookingOptions() {
+            const grid = document.getElementById("services-grid");
+            const checklist = document.getElementById("estimator-checklist");
+            const bookingSelect = document.getElementById("booking-service");
+
+            if (grid) {
+                grid.innerHTML = appState.services.map((svc) => `
+                    <article class="rounded-2xl border border-seoul-200 bg-seoul-50/50 overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="aspect-[16/10] bg-seoul-100 overflow-hidden relative">
+                                <img
+                                    src="${escapeHtml(svc.image)}"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x400/DCE9F2/4B748A?text=SERVICE';"
+                                    alt="${escapeHtml(svc.nameEn)}"
+                                    class="w-full h-full object-cover"
+                                >
+                                <span class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-white/95 text-seoul-900 text-xs font-bold tabular-nums shadow-xs">
+                                    ${escapeHtml(svc.priceLabel)}
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-1.5">
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 class="text-sm font-bold text-seoul-900">${escapeHtml(svc.nameEn)}</h3>
+                                    <span class="text-xs font-semibold text-seoul-700">${escapeHtml(svc.nameTh)}</span>
+                                </div>
+                                <p class="text-xs text-seoul-700 leading-relaxed">${escapeHtml(svc.desc)}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-4 flex items-center justify-between gap-2">
+                            <button
+                                type="button"
+                                onclick="preselectServiceForBooking('${escapeHtml(svc.id)}')"
+                                class="flex-1 py-2 px-3 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-xs font-semibold transition cursor-pointer"
+                            >
+                                BOOK · จองบริการนี้
+                            </button>
+                            ${appState.isAdmin ? `
+                                <button
+                                    type="button"
+                                    onclick="openServiceEditorModal('${escapeHtml(svc.id)}')"
+                                    class="py-2 px-3 rounded-xl bg-white hover:bg-seoul-100 border border-seoul-300 text-seoul-800 text-xs font-semibold cursor-pointer"
+                                    title="แก้ไข"
+                                >
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="deleteService('${escapeHtml(svc.id)}')"
+                                    class="py-2 px-3 rounded-xl bg-white hover:bg-seoul-100 border border-seoul-300 text-seoul-800 text-xs font-semibold cursor-pointer"
+                                    title="ลบ"
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            ` : ""}
+                        </div>
+                    </article>
+                `).join("");
+            }
+
+            if (checklist) {
+                checklist.innerHTML = appState.services.map((svc) => {
+                    const checked = selectedEstimatorIds.has(svc.id);
+                    return `
+                        <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-seoul-200 cursor-pointer hover:border-seoul-400 transition">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <input
+                                    type="checkbox"
+                                    ${checked ? "checked" : ""}
+                                    onchange="toggleEstimatorItem('${escapeHtml(svc.id)}', this.checked)"
+                                    class="rounded border-seoul-300 text-seoul-600 focus:ring-seoul-500"
+                                >
+                                <div class="min-w-0">
+                                    <div class="text-xs font-semibold text-seoul-900 truncate">${escapeHtml(svc.nameEn)} · ${escapeHtml(svc.nameTh)}</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-seoul-700 tabular-nums shrink-0">${escapeHtml(svc.priceLabel)}</span>
+                        </label>
+                    `;
+                }).join("");
+                updateEstimatorTotal();
+            }
+
+            if (bookingSelect) {
+                const previousVal = bookingSelect.value;
+                bookingSelect.innerHTML = appState.services.map((svc) => `
+                    <option value="${escapeHtml(svc.nameEn)} · ${escapeHtml(svc.nameTh)} (${escapeHtml(svc.priceLabel)})">
+                        ${escapeHtml(svc.nameEn)} · ${escapeHtml(svc.nameTh)} (${escapeHtml(svc.priceLabel)})
+                    </option>
+                `).join("");
+                if (previousVal && Array.from(bookingSelect.options).some((o) => o.value === previousVal)) {
+                    bookingSelect.value = previousVal;
+                }
+            }
+
+            renderVipPassPreview();
+        }
+
+        function toggleEstimatorItem(id, isChecked) {
+            if (isChecked) {
+                selectedEstimatorIds.add(id);
+            } else {
+                selectedEstimatorIds.delete(id);
+            }
+            updateEstimatorTotal();
+        }
+
+        function updateEstimatorTotal() {
+            const totalEl = document.getElementById("estimator-total");
+            const summaryEl = document.getElementById("estimator-selected-summary");
+            const chosen = appState.services.filter((s) => selectedEstimatorIds.has(s.id));
+            const sum = chosen.reduce((acc, item) => acc + (Number(item.priceNum) || 0), 0);
+
+            if (totalEl) totalEl.textContent = `${sum.toLocaleString()} ฿+`;
+            if (summaryEl) {
+                summaryEl.textContent = chosen.length
+                    ? chosen.map((c) => `${c.nameEn} · ${c.nameTh}`).join(", ")
+                    : "ยังไม่ได้เลือกรายการ · No service selected yet";
+            }
+        }
+
+        function applyEstimatedToBooking() {
+            const chosen = appState.services.filter((s) => selectedEstimatorIds.has(s.id));
+            const bookingSelect = document.getElementById("booking-service");
+            const budgetInput = document.getElementById("booking-budget");
+            const noteEl = document.getElementById("booking-note");
+
+            if (chosen.length) {
+                const first = chosen[0];
+                const optionVal = `${first.nameEn} · ${first.nameTh} (${first.priceLabel})`;
+                if (bookingSelect && Array.from(bookingSelect.options).some((o) => o.value === optionVal)) {
+                    bookingSelect.value = optionVal;
+                }
+                const sum = chosen.reduce((acc, item) => acc + (Number(item.priceNum) || 0), 0);
+                if (budgetInput) {
+                    budgetInput.value = `${sum.toLocaleString()} ฿+`;
+                }
+                if (noteEl && chosen.length > 1) {
+                    const extraList = chosen.slice(1).map((c) => `${c.nameEn} · ${c.nameTh} (${c.priceLabel})`).join(", ");
+                    noteEl.value = `Extra services / บริการเพิ่มเติม: ${extraList}`;
+                }
+            }
+            renderVipPassPreview();
+            document.getElementById("booking-section")?.scrollIntoView({ behavior: "smooth" });
+            showToast("ส่งรายการบริการและงบไปยังฟอร์มจองคิวแล้วค่ะ");
+        }
+
+        function preselectServiceForBooking(serviceId) {
+            const svc = appState.services.find((s) => s.id === serviceId);
+            const bookingSelect = document.getElementById("booking-service");
+            const budgetInput = document.getElementById("booking-budget");
+            if (svc && bookingSelect) {
+                const val = `${svc.nameEn} · ${svc.nameTh} (${svc.priceLabel})`;
+                if (Array.from(bookingSelect.options).some((o) => o.value === val)) {
+                    bookingSelect.value = val;
+                }
+                if (budgetInput && !budgetInput.value.trim()) {
+                    budgetInput.value = svc.priceLabel;
+                }
+            }
+            renderVipPassPreview();
+            document.getElementById("booking-section")?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openServiceEditorModal(serviceId) {
+            if (!appState.isAdmin) {
+                openAdminModal();
+                return;
+            }
+            const existing = serviceId ? appState.services.find((s) => s.id === serviceId) : null;
+            document.getElementById("svc-edit-id").value = existing ? existing.id : "";
+            document.getElementById("svc-name-en").value = existing ? existing.nameEn : "";
+            document.getElementById("svc-name-th").value = existing ? existing.nameTh : "";
+            document.getElementById("svc-price-label").value = existing ? existing.priceLabel : "100 ฿";
+            document.getElementById("svc-price-num").value = existing ? existing.priceNum : 100;
+            document.getElementById("svc-desc").value = existing ? existing.desc : "";
+            document.getElementById("svc-image-url").value = existing ? existing.image : appState.brandLogo;
+            openModal("service-modal");
+        }
+
+        function saveServiceFromModal() {
+            const id = document.getElementById("svc-edit-id").value.trim();
+            const nameEn = document.getElementById("svc-name-en").value.trim() || "NEW SERVICE";
+            const nameTh = document.getElementById("svc-name-th").value.trim() || "บริการใหม่";
+            const priceLabel = document.getElementById("svc-price-label").value.trim() || "100 ฿";
+            const priceNum = Number(document.getElementById("svc-price-num").value) || 0;
+            const desc = document.getElementById("svc-desc").value.trim() || "";
+            const image = document.getElementById("svc-image-url").value.trim() || appState.brandLogo;
+
+            if (id) {
+                const idx = appState.services.findIndex((s) => s.id === id);
+                if (idx > -1) {
+                    appState.services[idx] = { id, nameEn, nameTh, priceLabel, priceNum, desc, image };
+                }
+            } else {
+                appState.services.push({
+                    id: "svc-" + Date.now(),
+                    nameEn,
+                    nameTh,
+                    priceLabel,
+                    priceNum,
+                    desc,
+                    image
+                });
+            }
+
+            saveState();
+            closeModal("service-modal");
+            renderServicesAndBookingOptions();
+            showToast("บันทึกข้อมูลบริการและเรทราคาเรียบร้อยแล้วค่ะ");
+        }
+
+        function deleteService(id) {
+            if (!appState.isAdmin) return;
+            if (appState.services.length <= 1) {
+                showToast("ต้องมีรายการบริการอย่างน้อย 1 รายการนะคะ");
+                return;
+            }
+            appState.services = appState.services.filter((s) => s.id !== id);
+            selectedEstimatorIds.delete(id);
+            saveState();
+            renderServicesAndBookingOptions();
+            showToast("ลบบริการเรียบร้อยแล้วค่ะ");
+        }
+
+        /* Before / After Comparison Slider & Tone Switcher */
+        function setTonePreset(toneClass, btnEl) {
+            activeToneClass = toneClass;
+            const afterImg = document.getElementById("ba-after-img");
+            if (afterImg) {
+                afterImg.className = `w-full h-full object-cover block ${toneClass}`;
+            }
+            document.querySelectorAll(".tone-btn").forEach((btn) => {
+                const isActive = btn.dataset.tone === toneClass;
+                btn.className = isActive
+                    ? "tone-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-seoul-600 text-white transition cursor-pointer"
+                    : "tone-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-seoul-100 text-seoul-800 hover:bg-seoul-200 transition cursor-pointer";
+            });
+            if (btnEl) {
+                showToast(`เปลี่ยนโทนสีเป็น ${btnEl.textContent.trim()} แล้วค่ะ`);
+            }
+        }
+
+        function setBeforeAfterSplitPercent(pctValue) {
+            const clamped = Math.max(5, Math.min(95, Number(pctValue) || 50));
+            const pctStr = `${clamped.toFixed(1)}%`;
+            const afterLayer = document.getElementById("ba-after-layer");
+            const divider = document.getElementById("ba-divider");
+            const handle = document.getElementById("ba-handle");
+            const rangeInput = document.getElementById("ba-range-input");
+            const splitLabel = document.getElementById("ba-split-label");
+
+            if (afterLayer) afterLayer.style.width = pctStr;
+            if (divider) divider.style.left = pctStr;
+            if (handle) handle.style.left = pctStr;
+            if (rangeInput && String(rangeInput.value) !== String(Math.round(clamped))) {
+                rangeInput.value = String(Math.round(clamped));
+            }
+            if (splitLabel) splitLabel.textContent = `${Math.round(clamped)}%`;
+        }
+
+        function initBeforeAfterSlider() {
+            const container = document.getElementById("ba-container");
+            if (!container) return;
+
+            let isDragging = false;
+
+            function updateFromPointer(clientX) {
+                const rect = container.getBoundingClientRect();
+                if (!rect.width) return;
+                const ratio = ((clientX - rect.left) / rect.width) * 100;
+                setBeforeAfterSplitPercent(ratio);
+            }
+
+            container.addEventListener("pointerdown", (e) => {
+                isDragging = true;
+                container.setPointerCapture(e.pointerId);
+                updateFromPointer(e.clientX);
+            });
+
+            container.addEventListener("pointermove", (e) => {
+                if (!isDragging) return;
+                updateFromPointer(e.clientX);
+            });
+
+            container.addEventListener("pointerup", () => {
+                isDragging = false;
+            });
+
+            container.addEventListener("pointercancel", () => {
+                isDragging = false;
+            });
+        }
+
+        function renderBeforeAfter() {
+            const ba = appState.beforeAfter;
+            const titleEn = document.getElementById("ba-title-en");
+            const titleTh = document.getElementById("ba-title-th");
+            const descEl = document.getElementById("ba-desc-both");
+            const beforeImg = document.getElementById("ba-before-img");
+            const afterImg = document.getElementById("ba-after-img");
+
+            if (titleEn) titleEn.textContent = ba.titleEn || "";
+            if (titleTh) titleTh.textContent = ba.titleTh || "";
+            if (descEl) descEl.textContent = ba.desc || "";
+            if (beforeImg) beforeImg.src = ba.beforeImg || "";
+            if (afterImg) {
+                afterImg.src = ba.afterImg || "";
+                afterImg.className = `w-full h-full object-cover block ${activeToneClass}`;
+            }
+        }
+
+        function openBeforeAfterEditorModal() {
+            if (!appState.isAdmin) {
+                openAdminModal();
+                return;
+            }
+            const ba = appState.beforeAfter;
+            document.getElementById("ba-input-title-en").value = ba.titleEn || "";
+            document.getElementById("ba-input-title-th").value = ba.titleTh || "";
+            document.getElementById("ba-input-desc").value = ba.desc || "";
+            document.getElementById("ba-input-before-url").value = ba.beforeImg || "";
+            document.getElementById("ba-input-after-url").value = ba.afterImg || "";
+            openModal("ba-modal");
+        }
+
+        function saveBeforeAfterFromModal() {
+            appState.beforeAfter = {
+                titleEn: document.getElementById("ba-input-title-en").value.trim() || "BEFORE & AFTER RETOUCH",
+                titleTh: document.getElementById("ba-input-title-th").value.trim() || "เปรียบเทียบก่อน - หลังรีทัช",
+                desc: document.getElementById("ba-input-desc").value.trim() || "",
+                beforeImg: document.getElementById("ba-input-before-url").value.trim() || appState.beforeAfter.beforeImg,
+                afterImg: document.getElementById("ba-input-after-url").value.trim() || appState.beforeAfter.afterImg
+            };
+            saveState();
+            closeModal("ba-modal");
+            renderBeforeAfter();
+            showToast("อัปเดตรูปและข้อมูล Before / After เรียบร้อยแล้วค่ะ");
+        }
+
+        /* Bilingual Collection & Muse Gallery (EN + TH + Lightbox) */
+        function setGalleryTab(tab) {
+            activeGalleryTab = tab;
+            document.querySelectorAll(".gallery-tab").forEach((b) => {
+                const active = b.dataset.tab === tab;
+                b.className = active
+                    ? "gallery-tab px-4 py-2 rounded-full text-xs font-semibold bg-seoul-600 text-white transition cursor-pointer"
+                    : "gallery-tab px-4 py-2 rounded-full text-xs font-semibold bg-seoul-100 text-seoul-800 hover:bg-seoul-200 transition cursor-pointer";
+            });
+            renderGallery();
+        }
+
+        function toggleGalleryLike(id) {
+            const item = appState.gallery.find((g) => g.id === id);
+            if (!item) return;
+            item.liked = !item.liked;
+            item.likes = Math.max(0, (Number(item.likes) || 0) + (item.liked ? 1 : -1));
+            saveState();
+            renderGallery();
+        }
+
+        function openGalleryLightbox(id) {
+            const item = appState.gallery.find((g) => g.id === id);
+            if (!item) return;
+
+            const imgEl = document.getElementById("lightbox-img");
+            const catEl = document.getElementById("lightbox-cat");
+            const tagEnEl = document.getElementById("lightbox-tag-en");
+            const tagThEl = document.getElementById("lightbox-tag-th");
+            const titleEnEl = document.getElementById("lightbox-title-en");
+            const titleThEl = document.getElementById("lightbox-title-th");
+            const descEnEl = document.getElementById("lightbox-desc-en");
+            const descThEl = document.getElementById("lightbox-desc-th");
+
+            if (imgEl) imgEl.src = item.image || appState.brandLogo;
+            if (catEl) catEl.textContent = item.category === "muse" ? "MUSE · นางแบบ" : "COLLECTION · คอลเลกชัน";
+            if (tagEnEl) tagEnEl.textContent = item.tagEn || "";
+            if (tagThEl) tagThEl.textContent = item.tagTh || "";
+            if (titleEnEl) titleEnEl.textContent = item.titleEn || "";
+            if (titleThEl) titleThEl.textContent = item.titleTh || "";
+            if (descEnEl) descEnEl.textContent = item.descEn || "";
+            if (descThEl) descThEl.textContent = item.descTh || "";
+
+            openModal("lightbox-modal");
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            if (!grid) return;
+
+            const filtered = activeGalleryTab === "all"
+                ? appState.gallery
+                : appState.gallery.filter((item) => item.category === activeGalleryTab);
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 text-xs text-seoul-600 bg-seoul-50 rounded-2xl border border-seoul-200">
+                        ยังไม่มีผลงานในหมวดนี้ · No items in this category yet
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item) => {
+                const catLabel = item.category === "muse"
+                    ? "MUSE · นางแบบ"
+                    : "COLLECTION · คอลเลกชัน";
+                return `
+                    <article class="rounded-2xl border border-seoul-200 bg-seoul-50/40 overflow-hidden flex flex-col justify-between shadow-2xs">
+                        <div>
+                            <div
+                                class="aspect-[4/3] bg-seoul-100 overflow-hidden relative group cursor-pointer"
+                                onclick="openGalleryLightbox('${escapeHtml(item.id)}')"
+                                ondblclick="toggleGalleryLike('${escapeHtml(item.id)}')"
+                            >
+                                <img
+                                    src="${escapeHtml(item.image)}"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/800x600/DCE8F0/4B748A?text=RAGEIN+SEOUL';"
+                                    alt="${escapeHtml(item.titleEn)} · ${escapeHtml(item.titleTh)}"
+                                    class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                                >
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-seoul-800 text-[10px] font-bold tracking-[0.1em]">
+                                    ${catLabel}
+                                </span>
+                            </div>
+
+                            <div class="p-4 space-y-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-seoul-100 text-seoul-800 text-[10px] font-semibold">
+                                        ${escapeHtml(item.tagEn)}
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-atelier-cream text-seoul-800 text-[10px] font-semibold">
+                                        ${escapeHtml(item.tagTh)}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-sm font-bold text-seoul-900 leading-snug">${escapeHtml(item.titleEn)}</h3>
+                                    <p class="text-xs font-semibold text-seoul-700 mt-0.5">${escapeHtml(item.titleTh)}</p>
+                                </div>
+
+                                <p class="text-xs text-seoul-700 leading-relaxed">${escapeHtml(item.descEn)}</p>
+                                <p class="text-xs text-seoul-600 leading-relaxed">${escapeHtml(item.descTh)}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-4 pt-2 border-t border-seoul-100 flex items-center justify-between gap-2">
+                            <button
+                                type="button"
+                                onclick="toggleGalleryLike('${escapeHtml(item.id)}')"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-seoul-100 border border-seoul-200 text-xs font-semibold text-seoul-800 transition cursor-pointer tabular-nums"
+                            >
+                                <i class="${item.liked ? "fa-solid fa-heart text-seoul-600" : "fa-regular fa-heart text-seoul-500"}"></i>
+                                <span>${item.likes || 0}</span>
+                            </button>
+
+                            <div class="flex items-center gap-1.5">
+                                ${appState.isAdmin ? `
+                                    <button
+                                        type="button"
+                                        onclick="openGalleryEditorModal('${escapeHtml(item.id)}')"
+                                        class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-seoul-100 border border-seoul-300 text-seoul-800 text-xs font-semibold cursor-pointer"
+                                        title="แก้ไข"
+                                    >
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="deleteGalleryItem('${escapeHtml(item.id)}')"
+                                        class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-seoul-100 border border-seoul-300 text-seoul-800 text-xs font-semibold cursor-pointer"
+                                        title="ลบ"
+                                    >
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                ` : ""}
+                                <button
+                                    type="button"
+                                    onclick="openGalleryLightbox('${escapeHtml(item.id)}')"
+                                    class="px-3 py-1.5 rounded-xl bg-seoul-600 hover:bg-seoul-700 text-white text-[11px] font-semibold cursor-pointer"
+                                >
+                                    VIEW · ดูภาพ
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function openGalleryEditorModal(itemId) {
+            if (!appState.isAdmin) {
+                openAdminModal();
+                return;
+            }
+            const existing = itemId ? appState.gallery.find((g) => g.id === itemId) : null;
+            document.getElementById("gal-edit-id").value = existing ? existing.id : "";
+            document.getElementById("gal-category").value = existing ? existing.category : "collection";
+            document.getElementById("gal-title-en").value = existing ? existing.titleEn : "";
+            document.getElementById("gal-title-th").value = existing ? existing.titleTh : "";
+            document.getElementById("gal-tag-en").value = existing ? existing.tagEn : "";
+            document.getElementById("gal-tag-th").value = existing ? existing.tagTh : "";
+            document.getElementById("gal-desc-en").value = existing ? existing.descEn : "";
+            document.getElementById("gal-desc-th").value = existing ? existing.descTh : "";
+            document.getElementById("gal-image-url").value = existing ? existing.image : appState.brandLogo;
+            openModal("gallery-modal");
+        }
+
+        function saveGalleryFromModal() {
+            const id = document.getElementById("gal-edit-id").value.trim();
+            const category = document.getElementById("gal-category").value || "collection";
+            const titleEn = document.getElementById("gal-title-en").value.trim() || "NEW PIECE";
+            const titleTh = document.getElementById("gal-title-th").value.trim() || "ผลงานใหม่";
+            const tagEn = document.getElementById("gal-tag-en").value.trim() || "RETOUCH";
+            const tagTh = document.getElementById("gal-tag-th").value.trim() || "รีทัชรูป";
+            const descEn = document.getElementById("gal-desc-en").value.trim() || "";
+            const descTh = document.getElementById("gal-desc-th").value.trim() || "";
+            const image = document.getElementById("gal-image-url").value.trim() || appState.brandLogo;
+
+            if (id) {
+                const idx = appState.gallery.findIndex((g) => g.id === id);
+                if (idx > -1) {
+                    appState.gallery[idx] = {
+                        ...appState.gallery[idx],
+                        category,
+                        titleEn,
+                        titleTh,
+                        tagEn,
+                        tagTh,
+                        descEn,
+                        descTh,
+                        image
+                    };
+                }
+            } else {
+                appState.gallery.unshift({
+                    id: "gal-" + Date.now(),
+                    category,
+                    titleEn,
+                    titleTh,
+                    tagEn,
+                    tagTh,
+                    descEn,
+                    descTh,
+                    image,
+                    likes: 1,
+                    liked: false
+                });
+            }
+
+            saveState();
+            closeModal("gallery-modal");
+            renderGallery();
+            showToast("บันทึกคอลเลกชัน / นางแบบเรียบร้อยแล้วค่ะ");
+        }
+
+        function deleteGalleryItem(id) {
+            if (!appState.isAdmin) return;
+            appState.gallery = appState.gallery.filter((g) => g.id !== id);
+            saveState();
+            renderGallery();
+            showToast("ลบรายการผลงานเรียบร้อยแล้วค่ะ");
+        }
+
+        /* Booking, 3D Holographic VIP Pass & Bilingual IG Summary */
+        function submitQueueBooking(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("booking-name");
+            const igInput = document.getElementById("booking-ig");
+            const slotSelect = document.getElementById("booking-slot");
+            const serviceSelect = document.getElementById("booking-service");
+            const budgetInput = document.getElementById("booking-budget");
+            const refInput = document.getElementById("booking-ref");
+            const noteInput = document.getElementById("booking-note");
+
+            const guestName = (nameInput ? nameInput.value : "").trim();
+            let guestIg = (igInput ? igInput.value : "").trim();
+            const slotNo = Number(slotSelect ? slotSelect.value : 0);
+            const serviceLabel = serviceSelect ? serviceSelect.value : "";
+            const budget = (budgetInput ? budgetInput.value : "").trim();
+            const refLink = (refInput ? refInput.value : "").trim();
+            const note = (noteInput ? noteInput.value : "").trim();
+
+            if (!guestName || !guestIg || !slotNo) {
+                showToast("กรุณากรอกชื่อ IG และเลือกคิวว่างให้ครบนะคะ");
+                return;
+            }
+
+            if (!guestIg.startsWith("@")) {
+                guestIg = "@" + guestIg;
+            }
+
+            const targetSlot = appState.slots.find((s) => s.slotNo === slotNo);
+            if (!targetSlot || targetSlot.status === "booked") {
+                showToast("คิวนี้ถูกจองไปแล้ว กรุณาเลือกคิวว่างอื่นค่ะ");
+                renderQueueBoard();
+                return;
+            }
+
+            targetSlot.status = "booked";
+            targetSlot.guestName = guestName;
+            targetSlot.guestIg = guestIg;
+            targetSlot.serviceLabel = serviceLabel;
+            targetSlot.budget = budget;
+            targetSlot.refLink = refLink;
+            targetSlot.note = note;
+            targetSlot.done = false;
+
+            appState.lastBooking = {
+                batchNumber: appState.batchNumber,
+                slotNo,
+                guestName,
+                guestIg,
+                serviceLabel,
+                budget,
+                refLink,
+                note
+            };
+
+            saveState();
+            renderQueueBoard();
+            renderVipPassPreview();
+
+            if (nameInput) nameInput.value = "";
+            if (igInput) igInput.value = "";
+            if (budgetInput) budgetInput.value = "";
+            if (refInput) refInput.value = "";
+            if (noteInput) noteInput.value = "";
+
+            showToast(`จองคิว #${slotNo} สำเร็จแล้ว! ส่งใบสรุปไป IG @ragein_seoul.official ได้เลยค่ะ`);
+        }
+
+        function renderVipPassPreview() {
+            const slotBadge = document.getElementById("vip-pass-slot");
+            const guestEl = document.getElementById("vip-pass-guest");
+            const serviceEl = document.getElementById("vip-pass-service");
+            const budgetEl = document.getElementById("vip-pass-budget");
+            const summaryBox = document.getElementById("ig-summary-text");
+
+            const liveName = (document.getElementById("booking-name")?.value || "").trim();
+            let liveIg = (document.getElementById("booking-ig")?.value || "").trim();
+            if (liveIg && !liveIg.startsWith("@")) liveIg = "@" + liveIg;
+            const liveSlot = document.getElementById("booking-slot")?.value || "--";
+            const liveService = document.getElementById("booking-service")?.value || "Photo Retouch · รีทัชรูป";
+            const liveBudget = (document.getElementById("booking-budget")?.value || "").trim();
+            const liveRef = (document.getElementById("booking-ref")?.value || "").trim();
+            const liveNote = (document.getElementById("booking-note")?.value || "").trim();
+
+            const hasLiveInput = Boolean(liveName || liveIg || liveBudget || liveRef || liveNote);
+            const booking = !hasLiveInput ? appState.lastBooking : null;
+
+            const displaySlot = hasLiveInput ? `BATCH #${appState.batchNumber} · #${liveSlot}` : (booking ? `BATCH #${booking.batchNumber} · #${booking.slotNo}` : "SLOT #--");
+            const displayGuest = hasLiveInput ? `${liveName || "Guest"} ${liveIg ? `(${liveIg})` : ""}` : (booking ? `${booking.guestName} (${booking.guestIg})` : "รอการจองคิว / WAITING");
+            const displayService = hasLiveInput ? liveService : (booking ? booking.serviceLabel : liveService);
+            const displayBudget = hasLiveInput ? (liveBudget || "-") : (booking ? (booking.budget || "-") : "-");
+            const displayRef = hasLiveInput ? (liveRef || "-") : (booking ? (booking.refLink || "-") : "-");
+            const displayNote = hasLiveInput ? (liveNote || "-") : (booking ? (booking.note || "-") : "-");
+            const displayBatch = booking ? booking.batchNumber : appState.batchNumber;
+            const displaySlotNum = hasLiveInput ? liveSlot : (booking ? booking.slotNo : "--");
+
+            if (slotBadge) slotBadge.textContent = displaySlot;
+            if (guestEl) guestEl.textContent = displayGuest;
+            if (serviceEl) serviceEl.textContent = displayService;
+            if (budgetEl) budgetEl.textContent = displayBudget;
+
+            if (summaryBox) {
+                if (booking) {
+                    summaryBox.value =
+`[RAGEIN SEOUL · VIP QUEUE PASS / ใบจองคิว]
+Batch / รอบที่: #${booking.batchNumber} | Slot / คิวที่: #${booking.slotNo}/5
+Guest / ลูกค้า: ${booking.guestName} (${booking.guestIg})
+Service / บริการ: ${booking.serviceLabel}
+Budget / งบประมาณ: ${booking.budget || "-"}
+Reference / อ้างอิง: ${booking.refLink || "-"}
+Notes / รายละเอียด: ${booking.note || "-"}
+Store IG / ร้าน: @ragein_seoul.official | Owner / เจ้าของ: @ragein_nn`;
+                } else {
+                    summaryBox.value =
+`[RAGEIN SEOUL · QUEUE INQUIRY / สอบถามคิว]
+Batch / รอบที่: #${displayBatch} (5 Slots / Batch) | Slot / คิวที่: #${displaySlotNum}
+Guest / ลูกค้า: ${displayGuest}
+Service / บริการ: ${displayService}
+Budget / งบประมาณ: ${displayBudget}
+Reference / อ้างอิง: ${displayRef}
+Notes / รายละเอียด: ${displayNote}
+Store IG / ร้าน: @ragein_seoul.official
+Owner IG / เจ้าของ: @ragein_nn`;
+                }
+            }
+        }
+
+        function copyBookingSummary() {
+            const textarea = document.getElementById("ig-summary-text");
+            if (!textarea) return;
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+            try {
+                document.execCommand("copy");
+                showToast("คัดลอกข้อความสรุปสำหรับส่ง IG แล้วค่ะ");
+            } catch (err) {
+                console.warn("Copy fallback:", err);
+                showToast("กรุณากดคัดลอกข้อความในกล่องด้านบนได้เลยค่ะ");
+            }
+        }
+
+        /* 3D Holographic VIP Pass Tilt & Cursor Aura */
+        function initInteractiveEffects() {
+            const aura = document.getElementById("cursor-aura");
+            const holoCard = document.getElementById("vip-holo-card");
+
+            window.addEventListener("pointermove", (e) => {
+                if (aura) {
+                    aura.style.left = e.clientX + "px";
+                    aura.style.top = e.clientY + "px";
+                }
+            });
+
+            if (holoCard) {
+                holoCard.addEventListener("pointermove", (e) => {
+                    const rect = holoCard.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    const rotateY = (x * 16).toFixed(1);
+                    const rotateX = (-y * 16).toFixed(1);
+                    holoCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+
+                holoCard.addEventListener("pointerleave", () => {
+                    holoCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+                });
+            }
+        }
+
+        function syncAdminVisibility() {
+            const lockBtn = document.getElementById("admin-lock-btn");
+            const lockIcon = document.getElementById("admin-lock-icon");
+            const lockLabel = document.getElementById("admin-lock-label");
+            const adminPanel = document.getElementById("admin-panel");
+
+            if (appState.isAdmin) {
+                adminPanel?.classList.remove("hidden");
+                document.querySelectorAll(".admin-only").forEach((el) => el.classList.remove("hidden"));
+                if (lockBtn) {
+                    lockBtn.classList.remove("bg-seoul-600", "hover:bg-seoul-700");
+                    lockBtn.classList.add("bg-seoul-800", "hover:bg-seoul-900");
+                }
+                if (lockIcon) lockIcon.className = "fa-solid fa-unlock";
+                if (lockLabel) lockLabel.textContent = "UNLOCKED";
+            } else {
+                adminPanel?.classList.add("hidden");
+                document.querySelectorAll(".admin-only").forEach((el) => el.classList.add("hidden"));
+                if (lockBtn) {
+                    lockBtn.classList.add("bg-seoul-600", "hover:bg-seoul-700");
+                    lockBtn.classList.remove("bg-seoul-800", "hover:bg-seoul-900");
+                }
+                if (lockIcon) lockIcon.className = "fa-solid fa-lock";
+                if (lockLabel) lockLabel.textContent = "OWNER";
+            }
+        }
+
+        function renderAll() {
+            syncAdminVisibility();
+            syncFloatingStarsVisibility();
+            renderBrandLogo();
+            renderTopSlides();
+            renderStories();
+            renderQueueBoard();
+            renderServicesAndBookingOptions();
+            renderBeforeAfter();
+            renderGallery();
+            renderVipPassPreview();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initFloatingStarfield();
+            initBeforeAfterSlider();
+            initInteractiveEffects();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
